@@ -1,0 +1,113 @@
+:root {
+  --fondo: #07090d;
+  --texto: #f3f1ea;
+  --gris: color-mix(in srgb, var(--texto) 62%, transparent);
+  --acento: #7ecb4f;
+  --pasto: #5d9b38;
+  --linea: color-mix(in srgb, var(--texto) 14%, transparent);
+  --franja: 9vh;
+  --pixel: 'Pixelify Sans', ui-monospace, monospace;
+  --sans: 'Inter', system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--fondo); color: var(--texto); font-family: var(--sans); }
+body { overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+
+/* ── Carga ── */
+#carga {
+  position: fixed; inset: 0; z-index: 50; display: grid; place-content: center; gap: 14px; text-align: center;
+  background: var(--fondo); transition: opacity 0.6s ease;
+}
+#carga.listo { opacity: 0; pointer-events: none; }
+.carga-titulo { font-family: var(--pixel); font-size: 22px; margin: 0; }
+.carga-barra { width: 220px; height: 10px; border: 2px solid var(--linea); padding: 2px; margin: 0 auto; }
+.carga-barra span { display: block; height: 100%; width: 30%; background: var(--acento); animation: carga 1.2s steps(6) infinite; }
+.carga-error { max-width: 340px; color: var(--gris); line-height: 1.5; margin: 0; }
+.carga-error code { color: var(--texto); }
+@keyframes carga { from { transform: translateX(-100%); } to { transform: translateX(330%); } }
+
+/* ── Menú ── */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 20; display: flex; justify-content: space-between; align-items: center;
+  padding: 18px clamp(16px, 4vw, 40px); pointer-events: none;
+}
+.marca { font-family: var(--pixel); font-weight: 700; font-size: 18px; letter-spacing: 0.02em; }
+.nav-nota { font-size: 13px; color: var(--gris); transition: opacity 0.4s; }
+.nav.dentro .nav-nota { opacity: 0; }
+
+/* ── Película ── */
+#pelicula { position: relative; height: 100vh; height: 100svh; overflow: hidden; background: #c3d9ff; }
+#lienzo { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+/* Franjas de cine: entran al empezar la película. */
+.franja {
+  position: absolute; left: 0; right: 0; height: var(--franja); background: #000; z-index: 3;
+  transform: scaleY(0); transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.franja.arriba { top: 0; transform-origin: top; }
+.franja.abajo { bottom: 0; transform-origin: bottom; }
+#pelicula.rodando .franja { transform: scaleY(1); }
+
+.hero-centro {
+  position: absolute; inset: 0; z-index: 4; display: grid; place-content: center; text-align: center; padding: 0 16px;
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+#pelicula.rodando .hero-centro { opacity: 0; transform: translateY(-16px); pointer-events: none; }
+.kicker { font-family: var(--pixel); font-size: 15px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--acento); margin: 0 0 14px; }
+h1 {
+  font-family: var(--pixel); font-weight: 700; font-size: clamp(44px, 8.5vw, 112px); line-height: 0.95; margin: 0;
+  text-shadow: 0 4px 0 color-mix(in srgb, var(--fondo) 55%, transparent);
+}
+.sub-hero { font-size: clamp(16px, 1.6vw, 19px); color: color-mix(in srgb, var(--texto) 85%, transparent); margin: 20px auto 0; max-width: 32ch; line-height: 1.5; }
+.pista {
+  position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%); z-index: 4; display: grid; justify-items: center; gap: 8px;
+  font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gris); transition: opacity 0.4s;
+}
+.pista i { width: 2px; height: 28px; background: currentColor; animation: pista 1.6s ease-in-out infinite; transform-origin: top; }
+#pelicula.rodando .pista { opacity: 0; }
+@keyframes pista { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(0); transform-origin: bottom; } }
+
+/* Subtítulos de cada capítulo: todos apilados en la misma celda; se prende el activo. */
+.subtitulos {
+  position: absolute; z-index: 4; left: clamp(16px, 5vw, 64px); bottom: calc(var(--franja) + 26px);
+  display: grid; max-width: min(520px, calc(100% - 32px));
+}
+.cap { grid-area: 1 / 1; opacity: 0; transform: translateY(10px); transition: opacity 0.45s ease, transform 0.45s ease; }
+.cap.activo { opacity: 1; transform: none; }
+.cap .titulo { font-family: var(--pixel); font-weight: 700; font-size: clamp(24px, 3.2vw, 40px); margin: 0; text-shadow: 0 3px 0 rgba(0, 0, 0, 0.45); }
+.cap .texto { margin: 8px 0 0; font-size: clamp(15px, 1.3vw, 17px); color: color-mix(in srgb, var(--texto) 88%, transparent); text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6); }
+.contador {
+  position: absolute; z-index: 4; right: clamp(16px, 5vw, 64px); bottom: calc(var(--franja) + 30px);
+  font-family: var(--pixel); font-size: 14px; color: var(--gris); opacity: 0; transition: opacity 0.4s;
+}
+#pelicula.rodando .contador { opacity: 1; }
+
+/* ── Cierre ── */
+.seccion { padding: clamp(80px, 14vh, 140px) clamp(16px, 6vw, 80px); }
+.cierre { max-width: 760px; margin: 0 auto; text-align: center; }
+.cierre h2 { font-family: var(--pixel); font-size: clamp(30px, 4.6vw, 54px); line-height: 1.05; margin: 0 0 18px; }
+.cierre p { color: var(--gris); line-height: 1.6; font-size: 17px; }
+.boton {
+  display: inline-block; margin-top: 18px; padding: 14px 22px; font-family: var(--pixel); font-size: 17px; color: #0b1206;
+  background: var(--acento); text-decoration: none; box-shadow: inset -3px -3px 0 var(--pasto), 0 4px 0 #2b4a1a;
+}
+.boton:hover { filter: brightness(1.08); }
+.pie { padding: 28px 16px 40px; text-align: center; border-top: 1px solid var(--linea); }
+.pie p { margin: 0 auto; max-width: 640px; font-size: 13px; line-height: 1.6; color: var(--gris); }
+
+/* ── Movimiento reducido: sin pin; la película queda en su primer cuadro y los capítulos van en lista. ── */
+.capitulos-lista { display: none; }
+.reducido .capitulos-lista { display: grid; gap: 22px; max-width: 640px; margin: 0 auto; padding: 60px 16px 0; }
+.reducido .capitulos-lista h3 { font-family: var(--pixel); margin: 0 0 6px; font-size: 22px; }
+.reducido .capitulos-lista p { margin: 0; color: var(--gris); }
+.reducido .pista, .reducido .subtitulos, .reducido .contador { display: none; }
+
+@media (max-width: 767px) {
+  :root { --franja: 6vh; }
+  .nav-nota { display: none; }
+  .subtitulos { bottom: calc(var(--franja) + 18px); }
+  .contador { display: none; }
+}

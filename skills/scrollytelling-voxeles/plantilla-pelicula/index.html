@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Una mañana en la aldea · Jos5 SMP</title>
+    <meta name="description" content="Animación en 3D con scroll: Steve siembra trigo, un creeper sale del bosque y Alex lo detiene de un flechazo." />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Crect width='8' height='8' fill='%23866043'/%3E%3Crect width='8' height='3' fill='%235d9b38'/%3E%3Crect x='1' y='3' width='1' height='1' fill='%235d9b38'/%3E%3Crect x='5' y='3' width='2' height='1' fill='%235d9b38'/%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div id="carga" aria-live="polite">
+      <p class="carga-titulo">Cargando la aldea…</p>
+      <div class="carga-barra"><span></span></div>
+      <p class="carga-error" hidden>
+        Faltan las texturas del juego. Corre <code>npm run texturas</code> y recarga la página.
+      </p>
+    </div>
+
+    <header class="nav">
+      <span class="marca">Jos5 SMP</span>
+      <span class="nav-nota">Desliza para ver la animación</span>
+    </header>
+
+    <main>
+      <section id="pelicula" aria-label="Animación: una mañana en la aldea">
+        <canvas id="lienzo" aria-hidden="true"></canvas>
+        <div class="franja arriba" aria-hidden="true"></div>
+        <div class="franja abajo" aria-hidden="true"></div>
+
+        <div class="hero-centro">
+          <p class="kicker">Jos5 SMP presenta</p>
+          <h1>Una mañana<br />en la aldea</h1>
+          <p class="sub-hero">Steve siembra, Alex vigila y algo sale del bosque.</p>
+        </div>
+        <div class="pista" aria-hidden="true"><span>Desliza</span><i></i></div>
+
+        <div class="subtitulos" aria-live="polite"></div>
+        <div class="contador" aria-hidden="true"><span class="tc">00:00</span></div>
+      </section>
+
+      <section class="seccion cierre">
+        <p class="kicker">Fin</p>
+        <h2>Otra mañana tranquila en la aldea.</h2>
+        <p>Todo lo que viste corre en tu navegador: bloques, personajes, flecha y humo se dibujan en tiempo real con las texturas del juego, sin video.</p>
+        <a class="boton" href="#pelicula">Verla otra vez</a>
+      </section>
+    </main>
+
+    <footer class="pie">
+      <p>Proyecto de fans. No es un producto oficial de Minecraft. No está aprobado ni asociado con Mojang o Microsoft. Texturas y personajes © Mojang AB.</p>
+    </footer>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

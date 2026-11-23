@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mundo de bloques</title>
+    <meta name="description" content="Landing con recorrido 3D por un mundo de bloques al hacer scroll." />
+    <meta name="theme-color" content="#050505" />
+    <link rel="icon" href="data:," />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Pixelify+Sans:wght@500;600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div id="carga" aria-hidden="true">
+      <div class="carga-barra"><span></span></div>
+      <p class="ui">Generando el mundo…</p>
+    </div>
+
+    <header class="nav">
+      <a href="#hero" class="nav-logo">MUNDO <b>BLOQUES</b></a>
+      <nav class="nav-links">
+        <a href="#info">Qué es</a>
+        <a href="#unete">Únete</a>
+      </nav>
+      <a class="boton boton-lleno nav-cta" href="#unete"><span>Empezar</span></a>
+    </header>
+
+    <main id="raiz" class="preparando">
+      <section id="hero" class="hero">
+        <canvas id="lienzo" aria-hidden="true"></canvas>
+
+        <div class="hero-centro">
+          <div>
+            <p class="ui kicker">Plantilla · scrollytelling 3D</p>
+            <h1 class="titular palabra1">Mundo</h1>
+            <p class="titular palabra2" aria-hidden="true">de bloques</p>
+            <p class="ui sub-hero">Baja para entrar</p>
+          </div>
+        </div>
+        <p class="ui pista" aria-hidden="true">Scroll ↓</p>
+
+        <!-- Recorrido: el texto de la parada activa, abajo a la izquierda -->
+        <div class="historia" aria-live="polite">
+          <p class="ui contador"></p>
+          <div class="pila titulos"></div>
+          <div class="pila subs"></div>
+        </div>
+      </section>
+
+      <!-- Sin movimiento (prefers-reduced-motion): el recorrido como lista -->
+      <section class="recorrido-estatico contenedor" hidden></section>
+
+      <section id="info" class="seccion">
+        <div class="contenedor">
+          <p class="ui etiqueta" data-anim="subir">Cómo está hecho</p>
+          <h2 class="titular grande" data-anim="letras">Todo es código</h2>
+          <p class="intro" data-anim="subir">Bloques generados con ruido, texturas pintadas píxel por píxel y una cámara que sigue al scroll.</p>
+          <div class="tarjetas" data-anim="tarjetas">
+            <article class="tarjeta"><h3>Vóxeles</h3><p>Una rejilla de bloques que se convierte en una sola malla por zona.</p></article>
+            <article class="tarjeta"><h3>Luz horneada</h3><p>Luz suave y oclusión ambiental en cada vértice, sin luces en tiempo real.</p></article>
+            <article class="tarjeta"><h3>Portales</h3><p>Un shader cubre la pantalla y la escena cambia sin que se note el corte.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section id="unete" class="seccion cierre">
+        <div class="contenedor">
+          <h2 class="titular enorme" data-anim="letras">¿Entras?</h2>
+          <p class="intro centro" data-anim="subir">Cambia este texto, los colores y el mundo por los de tu proyecto.</p>
+          <div class="botones centro" data-anim="subir">
+            <a class="boton boton-lleno" href="#hero"><span>Volver a empezar</span></a>
+          </div>
+        </div>
+      </section>
+
+      <footer class="pie">
+        <div class="contenedor pie-caja">
+          <p class="ui">Mundo de bloques</p>
+          <p class="gris">Hecho con three.js, GSAP y Lenis.</p>
+        </div>
+      </footer>
+    </main>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

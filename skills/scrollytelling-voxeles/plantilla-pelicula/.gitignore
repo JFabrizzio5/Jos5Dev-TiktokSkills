@@ -1,0 +1,7 @@
+node_modules
+dist
+.DS_Store
+# Texturas de Mojang: no van en git (las saca scripts/extraer-texturas.py)
+public/mc
+.cache
+__pycache__
