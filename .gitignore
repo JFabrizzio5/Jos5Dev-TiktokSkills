@@ -1,0 +1,8 @@
+# Lo que generan las plantillas al usarlas: no va en git
+node_modules/
+dist/
+.cache/
+__pycache__/
+.DS_Store
+# Texturas y modelos de Mojang (los saca extraer-texturas.py)
+public/mc/
