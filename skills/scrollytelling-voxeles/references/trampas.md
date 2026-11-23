@@ -69,3 +69,8 @@ La primera tabla vale para las dos plantillas; la segunda es del modo película.
 | Tras el bosque se ve el piso plano infinito | El bosque estaba en la orilla de la rejilla | Margen de 40 bloques alrededor de la aldea |
 | En la toma a ras de pasto la cámara queda enterrada en pasto alto | Pasto denso alrededor de la cámara | El llano entre bosque y granja lleva pasto bajo y ralo (en el generador) |
 | Las tomas aéreas salen lavadas por la niebla | Niebla pensada para tomas a ras de piso | Niebla según la altura de la cámara (`motor.ts`) |
+| Subí el peso de un tramo y las capturas o el video salen igual | El peso es scroll de la web; `__irT` y el `dur` del plan saltan directo a `T` | Compruébalo con `__tramos()`; para el video, más `dur` en ese tramo del plan |
+| En el video vertical los subtítulos quedan chicos, abajo a la izquierda, bajo la descripción de TikTok | El layout de la web | `?video` (lo pone `grabar-video.cjs`): clase `.video`, subtítulos grandes y centrados al 58 % de alto |
+| La flecha y las chispas tapan "Un solo disparo" (T 17.6–19.7) en la web | La flecha pasa por la esquina de abajo, donde viven los subtítulos | En video ya no (subtítulos al centro). **En la web sigue pendiente**: subir los subtítulos en ese capítulo o moverlo a T ≥ 19 |
+| En vertical, T ≈ 17.3 queda un cuadro casi todo cielo con una astilla de flecha | La toma "pasa junto a la cámara" se encuadró para 16:9 | **Pendiente.** En el video, que ese tramo dure poco (≤ 1.6 s) o recorta desde 17.4 |
+| Un video salió borroso o a menos de 1080 de ancho | El motor limita la densidad a 1.5 | La URL lleva `?video` (el script lo agrega); con `--densidad 2` y `--tam 540x960` sale a 1080×1920 |
