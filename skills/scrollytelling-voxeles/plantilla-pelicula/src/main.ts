@@ -29,6 +29,8 @@ const nav = $<HTMLElement>('.nav')
 const ceder = () => new Promise<void>((r) => requestAnimationFrame(() => setTimeout(r, 0)))
 
 async function iniciar() {
+  // ?video (grabar-video.cjs): subtítulos en la zona segura de TikTok y sin densidad tope (ver motor.ts).
+  if (new URLSearchParams(location.search).has('video')) document.documentElement.classList.add('video')
   history.scrollRestoration = 'manual'
   window.scrollTo(0, 0)
   const n = await cargarTexturas()
