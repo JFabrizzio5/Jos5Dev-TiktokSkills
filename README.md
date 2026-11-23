@@ -1,2 +1,38 @@
 # Jos5Dev-TiktokSkills
-Personal skills to create content for tiktok
+
+Skills personales de [Claude Code](https://claude.com/claude-code) para crear contenido de @jos5dev: del guion a las
+métricas, pasando por la edición y la publicación.
+
+```
+guion-y-grabacion ─► edicion-tiktok ─► publicar-redes ─► metricas-tiktok
+                     carruseles-tiktok ─┘                        │
+        ▲                                                        │
+        └──────────────── qué grabar después ◄───────────────────┘
+```
+
+| Skill | Para qué | Se activa con |
+|---|---|---|
+| [`guion-y-grabacion`](skills/guion-y-grabacion/SKILL.md) | Qué temas tienen búsqueda, estructura de la historia, gancho del primer segundo, errores que hunden un video, ropa, encuadre, micrófono y tomas que facilitan la edición. | «¿qué grabo?», «revísame este guion», «¿cómo me grabo?» |
+| [`edicion-tiktok`](skills/edicion-tiktok/SKILL.md) | Criterio de edición: qué grabación vale la pena, gancho triple, ritmo frase por frase, efectos, audio, cierre y checklist. Lo técnico vive en `Jos5dev-Presentacion`. | «edita este video», «dale más ritmo», «como p-vender» |
+| [`carruseles-tiktok`](skills/carruseles-tiktok/SKILL.md) | Carruseles de foto con el estilo aprobado: portada con su foto y palabra roja detrás, láminas «terminal nocturna», diálogos junior ↔ senior. El código vive en `carrusel-studio`. | «hazme un carrusel», «otro como el del roadmap» |
+| [`publicar-redes`](skills/publicar-redes/SKILL.md) | Publicar en TikTok, Instagram, Facebook y YouTube Shorts: su sí antes de todo, 1 al día, HDR, cuenta correcta, promociones segmentadas y trampas de cada plataforma. | «súbelo», «publícalo en IG», «promociónalo» |
+| [`metricas-tiktok`](skills/metricas-tiktok/SKILL.md) | Qué métricas importan, cómo separar lo orgánico de lo pagado, cómo sacar los datos de TikTok Studio y qué decidir con ellos. | «¿cómo van mis videos?», «¿vale la pena promocionarlo?» |
+
+## Instalación
+
+Claude Code carga las skills de `~/.claude/skills/`. El instalador enlaza cada carpeta de `skills/` ahí, así que cualquier
+cambio en este repo se ve en la siguiente sesión sin copiar nada:
+
+```bash
+./instalar.sh
+```
+
+Si ya existe una skill con el mismo nombre que **no** es un enlace a este repo, el instalador no la toca y avisa.
+
+## Cómo se mantiene
+
+- Cada regla nueva que da el creador se escribe en el `SKILL.md` que corresponde y **reemplaza** a la vieja: no conviven
+  dos versiones. Si una regla nueva contradice otra, manda la más reciente.
+- Aquí va el **criterio** (qué quiere y por qué). Lo técnico (scripts, llaves de JSON, trampas) va en el README del proyecto
+  de cada skill.
+- Este repo es público: nada de IPs, correos, saldos, datos de pago ni enlaces privados.
