@@ -56,7 +56,7 @@ html.lenis, html.lenis body { height: auto; }
   transition: opacity 0.5s ease, transform 0.5s ease;
 }
 #pelicula.rodando .hero-centro { opacity: 0; transform: translateY(-16px); pointer-events: none; }
-.kicker { font-family: var(--pixel); font-size: 15px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--acento); margin: 0 0 14px; }
+.kicker { font-family: var(--pixel); font-size: 15px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--acento); margin: 0 0 14px; text-shadow: 0 2px 0 rgba(0, 0, 0, 0.7), 0 0 10px rgba(0, 0, 0, 0.55); }
 h1 {
   font-family: var(--pixel); font-weight: 700; font-size: clamp(44px, 8.5vw, 112px); line-height: 0.95; margin: 0;
   text-shadow: 0 4px 0 color-mix(in srgb, var(--fondo) 55%, transparent);
