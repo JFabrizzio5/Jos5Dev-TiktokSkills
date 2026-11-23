@@ -31,14 +31,20 @@ paradas por 4 dimensiones con texturas reales, creeper, dragón y final. Ver `re
 ## Arranque
 
 1. Copia la plantilla elegida (junto a este archivo) a `~/Documents/GitHub/<Nombre>`.
-2. Cambia el puerto en `vite.config.ts` por uno libre (revisa `~/Documents/GitHub/.claude/launch.json`),
-   el `name` de `package.json`, el `<title>` y la descripción de `index.html`.
+2. Cambia el puerto en `vite.config.ts` por uno libre (revisa `~/Documents/GitHub/.claude/launch.json`) y
+   el `name` de `package.json`. **La marca** ("Jos5 SMP") vive en: `index.html` (`<title>`, descripción,
+   `.marca`, kicker, `h1`, `aria-label` de `#pelicula`, `h2` del cierre) y el último capítulo de `CAPITULOS`
+   en `guion.ts`. Encuéntrala toda con `grep -rn "Jos5" index.html src`.
 3. `npm install`. En película, también `npm run texturas`: copia del client.jar las texturas a
    `public/mc/` (usa el jar de cualquier `~/Documents/GitHub/*/.cache/<versión>/` o lo baja de Mojang)
    y arma la aldea con las piezas y los modelos oficiales del juego (`public/mc/aldea.json`).
-4. Agrega una entrada al `launch.json` (`npm --prefix <carpeta> run dev`) y levanta el servidor con
-   `preview_start`. Si no tienes `preview_start` (en un subagente), `npm run dev` en segundo plano y
-   detenlo al terminar. Corre **Verificar** antes de cambiar nada: lo que se rompa después es tuyo.
+4. Levanta el servidor:
+   - **Con `preview_start`** (sesión principal): agrega una entrada al `launch.json`
+     (`npm --prefix <carpeta> run dev`, su `port`) y llama `preview_start` con ese nombre.
+   - **Sin `preview_start`** (subagente): **no toques `launch.json`**. `npm run dev` en segundo plano y, al
+     terminar, `lsof -ti :<puerto> | xargs kill`.
+
+   Corre **Verificar** antes de cambiar nada: lo que se rompa después es tuyo.
 
 Versiones probadas juntas: three 0.186.1, gsap 3.15.0, lenis 1.3.27. SplitText viene en `gsap`.
 
@@ -55,8 +61,8 @@ Pregunta solo lo que no puedas suponer; lo demás, como en la plantilla.
 
 | Archivo | Qué hace |
 |---|---|
-| `src/main.ts` | Scroll → `T` con pin + scrub (`TRAMOS`), subtítulos (`CAPITULOS`), carga, movimiento reducido, `__irT` |
-| `src/escena/guion.ts` | **La historia**: momentos `K`, personajes por `T`, flecha, partículas y las tomas de cámara |
+| `src/main.ts` | Scroll → `T` con pin + scrub (lee `TRAMOS`), pinta los subtítulos, carga, movimiento reducido, `?video`, `__irT`, `__tramos` |
+| `src/escena/guion.ts` | **La historia**: momentos `K`, `TRAMOS` (peso de scroll), `CAPITULOS` (subtítulos), personajes por `T`, flecha, partículas y las tomas de cámara |
 | `src/escena/aldea.ts` | Carga la aldea generada, puntos de la escena `P`, marco `M()` de las tomas, cultivos que crecen |
 | `src/escena/entidades.ts` | `Humano` (Steve/Alex), `Aldeano`, `Creeper`, `Item` (sprites extruidos), `Sombra` |
 | `src/escena/modeloMC.ts` | Arma modelos con las medidas y UV del juego |
@@ -71,7 +77,8 @@ Pregunta solo lo que no puedas suponer; lo demás, como en la plantilla.
 ### Cómo adaptar la película
 
 1. **La historia** (`guion.ts`): reescribe `K` (segundos de cada momento), `TRAMOS` (cuánto scroll se
-   lleva cada toma: más peso = cámara lenta) y `CAPITULOS`.
+   lleva cada toma: más peso = cámara lenta) y `CAPITULOS`. Qué capítulo cae en qué tramo y cuánto subir
+   el peso: tabla en `references/pelicula.md`. El peso solo se ve en la web: compruébalo con `__tramos()`.
 2. **El lugar**: la aldea sale de las piezas oficiales del juego (`generar-aldea.py <semilla>`); no
    dibujes casas a mano, se notan. Los puntos de la escena (`P`, en `aldea.ts`) salen de la granja y el
    bosque que marca el generador. En `guion.ts`: `M()` son puntos del marco de la escena (las tomas),
@@ -120,16 +127,26 @@ PLAYWRIGHT=~/Documents/GitHub/OrbitRun/node_modules/playwright \
   node <skill>/scripts/grabar-video.cjs http://localhost:<puerto>/ plan.json salida.mp4 --gpu
 ```
 
+- **Cámara lenta en video = más `dur`** en ese tramo del plan. El peso de `TRAMOS` no afecta el video (ni el `dur`
+  afecta la web): si piden "más lento" en los dos, cambia los dos. Plan listo para "el momento de la flecha" en
+  `references/pelicula.md`.
 - Sale a **1080×1920, 30 fps, H.264** (`--tam 540x960 --densidad 2`, layout de celular). Para horizontal:
   `--tam 1280x720 --densidad 1.5`. `--ocultar ".nav,.contador"` quita elementos de la interfaz (por omisión el menú;
   los subtítulos se quedan porque cuentan la historia).
+- **Zona segura de TikTok/Reels/Shorts:** nada importante en el 20 % de abajo (descripción) ni en la franja derecha
+  (botones). Con `?video` la plantilla de película ya pone los subtítulos grandes y centrados al 58 % de alto.
 - `--gpu` usa Metal: ~20 cuadros/s en esta Mac. Sin él, SwiftShader (más lento, mismo resultado). Si con `--gpu` sale
   negro, quítalo.
 - Necesita `npm run dev` (ahí existen `__irT`/`__irA`). El script agrega `?video` a la URL, y con eso el motor no limita
   la densidad de píxeles (si no, el canvas se queda en 1.5× y el video sale borroso).
 - Las transiciones CSS (fundidos de subtítulos y títulos) corren en tiempo real, no en el reloj virtual. En cada corte
   el script espera 1.2 s reales antes de grabar.
-- **Mira el video antes de entregarlo:** una hoja con 4 cuadros (`ffmpeg … hstack=4`) y luego completo.
+- **Revisa el video antes de entregarlo** con hojas de cuadros y míralas con Read:
+  ```bash
+  ffmpeg -loglevel error -i salida.mp4 -vf "select='not(mod(n,30))',scale=270:-1,tile=8x1" -frames:v 1 hoja.jpg   # 1 por segundo
+  ffmpeg -loglevel error -ss 2.5 -t 1.6 -i salida.mp4 -vf "fps=5,scale=270:-1,tile=8x1" -frames:v 1 corte.jpg      # 5 por segundo alrededor de un corte
+  ```
+  Busca texto tapado, cuadros vacíos (puro cielo) y personajes flotando. Al usuario mándale el MP4 para que lo vea completo.
 - Si va a un video de @jos5dev, después sigue la skill `edicion-tiktok` (sin música bajo la voz, HDR al publicar).
   Texturas y modelos de Mojang solo en contenido de fans de Minecraft, igual que en la web.
 
@@ -170,7 +187,8 @@ PLAYWRIGHT=~/Documents/GitHub/OrbitRun/node_modules/playwright \
 2. Capturas con Chrome sin ventana (el panel del navegador suele estar oculto y sus capturas salen
    atrasadas):
    ```bash
-   # Película: segundos de película de cada momento
+   # Película: <url> <carpeta> <ancho>x<alto> y luego los segundos de película T de cada momento
+   # (el 1.5 de abajo es T = 1.5 s, no una densidad)
    PLAYWRIGHT=~/Documents/GitHub/OrbitRun/node_modules/playwright node <skill>/scripts/capturar-pelicula.cjs http://localhost:<puerto>/ <carpeta> 1280x720 1.5 5 9.5 12.5 15.9 17 18.6 20.3 21.6 26
    # Recorrido: una t por parada (k + 0.2) y una a media travesía de cada portal (k + 0.62)
    PLAYWRIGHT=~/Documents/GitHub/OrbitRun/node_modules/playwright node <skill>/scripts/capturar-recorrido.cjs http://localhost:<puerto>/ <carpeta> 1280x800 0.2 1.2 1.62 2.3
