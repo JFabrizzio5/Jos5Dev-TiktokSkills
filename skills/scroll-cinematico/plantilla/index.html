@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Marca · Landing con scroll</title>
+  <meta name="description" content="Landing con escenas que avanzan con el scroll." />
+  <!-- Modo ligero ANTES del primer pintado (cometax.click): ?lite=1 / ?lite=0 lo fuerzan; si no, equipos modestos,
+       ahorro de datos o movimiento reducido. Pone html.lite y window.LITE. -->
+  <script>
+    (function () {
+      var q = /[?&]lite=([01])/.exec(location.search), c = navigator.connection || {}
+      var lite = q ? q[1] === '1' :
+        (matchMedia('(prefers-reduced-motion: reduce)').matches || c.saveData === true ||
+         /(^|-)2g$/.test(c.effectiveType || '') ||
+         (navigator.deviceMemory && navigator.deviceMemory < 4) ||
+         (navigator.hardwareConcurrency && navigator.hardwareConcurrency < 4))
+      window.LITE = !!lite
+      if (lite) document.documentElement.classList.add('lite')
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('reducido')
+    })()
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;900&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="estilos.css" />
+  <link rel="icon" href="data:," />
+  <!-- Solo el primer cuadro del hero se precarga: lo demás llega con el scroll. -->
+  <link rel="preload" as="image" href="assets/cuadros/c0001.jpg" />
+</head>
+<body>
+  <nav class="nav"><a class="marca" href="#">MARCA</a><a class="boton chico" href="#cierre">Hablemos</a></nav>
+
+  <main>
+    <!-- 1. Hero: película por cuadros. Alto = cuánto scroll dura (560vh en cometax.click). -->
+    <section id="hero" class="escena" style="--alto: 520vh">
+      <div class="fijo">
+        <canvas aria-hidden="true"></canvas>
+        <div class="velo"></div>
+        <h1 class="titulo-partido" aria-label="Construimos tu futuro"><span>CONSTRUIMOS</span><span>TU FUTURO.</span></h1>
+        <div class="capitulo" data-desde="0.12" data-hasta="0.30"><p class="kicker">01 · Cimientos</p><h2>Antes de programar, entendemos tu negocio.</h2></div>
+        <div class="capitulo" data-desde="0.36" data-hasta="0.58"><p class="kicker">02 · Estructura</p><h2>Cada pieza en su lugar.</h2></div>
+        <div class="capitulo" data-desde="0.64" data-hasta="0.84"><p class="kicker">03 · Se ilumina</p><h2>Y empieza a trabajar para ti.</h2></div>
+        <div class="capitulo final" data-desde="0.9" data-hasta="9">
+          <h2>MARCA</h2>
+          <p class="botones"><a class="boton" href="#cierre">Agenda una llamada</a><a class="boton fantasma" href="#viaje">Ver cómo</a></p>
+        </div>
+        <p class="pista">Desliza para avanzar</p>
+        <div class="progreso"><i></i></div>
+      </div>
+    </section>
+
+    <section class="seccion">
+      <div class="cifras aparece">
+        <div><strong data-contador="1,280">1,280</strong><span>usuarios</span></div>
+        <div><strong data-contador="86">86</strong><span>días</span></div>
+        <div><strong data-contador="24">24</strong><span>proyectos</span></div>
+      </div>
+    </section>
+
+    <!-- 2. Viaje por portales: alto ≈ 100vh + 65vh por foto. -->
+    <section id="viaje" class="escena" style="--alto: 360vh">
+      <div class="fijo">
+        <canvas aria-hidden="true"></canvas>
+        <div class="velo suave"></div>
+        <div class="pasos">
+          <p class="kicker"><span class="paso-actual">01</span> / 04</p>
+          <div class="paso" data-paso><h2>Empieza en la arena</h2><p>La primera foto. El portal se abre en el marcador.</p></div>
+          <div class="paso" data-paso><h2>Entra al jugador</h2><p>Portal circular sobre un punto de la segunda foto.</p></div>
+          <div class="paso" data-paso><h2>Sal a la cancha</h2><p>Cada paso es una foto y un punto de entrada.</p></div>
+          <div class="paso" data-paso><h2>Llega al trofeo</h2><p>La última foto se queda: aquí va el llamado.</p></div>
+        </div>
+        <div class="progreso"><i></i></div>
+      </div>
+      <!-- Movimiento reducido: los pasos se leen como lista (ver estilos.css .reducido). -->
+    </section>
+
+    <!-- 3. Vitrina: laptop y celular en CSS 3D. -->
+    <section id="vitrina" class="escena" style="--alto: 480vh">
+      <div class="fijo">
+        <div class="vitrina-texto">
+          <p class="pestanas"><button data-ir="0.1" class="on">Producto A</button><button data-ir="0.66">Producto B</button></p>
+          <div class="textos">
+            <div data-producto><h2>Producto A</h2><p>La web se recorre sola dentro de la laptop mientras bajas.</p></div>
+            <div data-producto class="off"><h2>Producto B</h2><p>Al cambiar, la tapa se cierra a medias y el celular da una vuelta.</p></div>
+          </div>
+        </div>
+        <div class="escenario">
+          <div class="escala"><div class="mundo"><div class="rig">
+            <div class="laptop">
+              <div class="tapa">
+                <div class="tapa-frente">
+                  <div class="pantalla-marco">
+                    <div class="barra-nav"><i></i><i></i><i></i><span class="url">producto-a.demo</span></div>
+                    <div class="pantalla"><img class="captura" data-src="assets/capturas/pc-a.jpg" alt="Captura de la web del producto A" /></div>
+                    <div class="pantalla capa"><img class="captura" data-src="assets/capturas/pc-b.jpg" alt="Captura de la web del producto B" /></div>
+                  </div>
+                </div>
+                <div class="tapa-atras"><span>MARCA</span></div>
+              </div>
+              <div class="base"><div class="teclado"></div><div class="touchpad"></div></div>
+            </div>
+            <div class="cel">
+              <i class="canto"></i><i class="canto"></i><i class="canto"></i><i class="canto"></i>
+              <div class="cel-atras"><span>MARCA</span></div>
+              <div class="cel-frente"><div class="cel-marco">
+                <div class="cel-pantalla"><img class="captura" data-src="assets/capturas/movil-a.jpg" alt="" /></div>
+                <div class="cel-pantalla capa"><img class="captura" data-src="assets/capturas/movil-b.jpg" alt="" /></div>
+              </div></div>
+            </div>
+          </div></div></div>
+        </div>
+        <div class="progreso"><i></i></div>
+      </div>
+    </section>
+
+    <!-- 4. Plano: SVG que se dibuja (para marcas sin video ni fotos). -->
+    <section id="plano" class="escena" style="--alto: 300vh">
+      <div class="fijo plano">
+        <svg viewBox="0 0 640 520" role="img" aria-label="Plano de un edificio que se dibuja">
+          <path data-trazo="0" d="M40 470 H600" class="trazo" />
+          <rect data-relleno="0.2" x="170" y="350" width="300" height="120" class="relleno" />
+          <path data-trazo="0.1" d="M170 470 V350 H470 V470" class="trazo" />
+          <rect data-relleno="0.38" x="170" y="230" width="300" height="120" class="relleno" />
+          <path data-trazo="0.28" d="M170 350 V230 H470 V350" class="trazo" />
+          <rect data-relleno="0.56" x="170" y="110" width="300" height="120" class="relleno" />
+          <path data-trazo="0.46" d="M170 230 V110 H470 V230" class="trazo" />
+          <path data-trazo="0.66" d="M150 110 L320 40 L490 110" class="trazo" />
+        </svg>
+        <h2 class="aparece">Cada piso, cuando bajas.</h2>
+      </div>
+    </section>
+
+    <section id="cierre" class="seccion cierre">
+      <h2 class="aparece">¿Lo armamos para tu marca?</h2>
+      <p class="aparece">Video de fondo perezoso abajo: se pide a 800 px y se pausa fuera de pantalla.</p>
+      <video class="aparece" data-src="assets/fondo.mp4" poster="assets/fondo.jpg" muted loop playsinline preload="none"></video>
+      <a class="boton" href="#">Escríbenos</a>
+    </section>
+  </main>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
