@@ -147,7 +147,17 @@ async function iniciar() {
       aplicar(pelicula.T)
       motor.dibujarYa()
     }
-    Object.assign(window, { __lenis: lenis, __irT: irT, __K: K })
+    /** Cuánto scroll se lleva cada tramo (el peso de TRAMOS): lo único que mide la "cámara lenta" de la web.
+     *  Ni las capturas ni el video lo reflejan, porque saltan directo a T. */
+    const tramos = () => {
+      let prev = 0
+      return TRAMOS.map((t) => {
+        const fila = { de: prev, hasta: +t.hasta.toFixed(2), peso: t.peso, px: Math.round(innerHeight * SCROLL * t.peso), pxPorSegundo: Math.round((innerHeight * SCROLL * t.peso) / (t.hasta - prev)) }
+        prev = t.hasta
+        return fila
+      })
+    }
+    Object.assign(window, { __lenis: lenis, __irT: irT, __K: K, __tramos: tramos })
   }
 }
 
