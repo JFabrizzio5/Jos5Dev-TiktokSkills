@@ -14,6 +14,11 @@
 | Mapa (19 s, sin voz) | ¿a dónde quieres llegar? | se teclea el destino («un negocio que no dependa de mí»), la ruta de siempre va en rojo con atorones, la de CometaX en azul; navegación en 3D; anochece desde la flecha; llegada |
 | Claro y oscuro (15 s, sin voz) | todos te buscan, hasta que lo prendes | avisos que desbordan un celular real; sol ↔ luna; el sol se vuelve la perilla de un interruptor; todo pasa a oscuro y los avisos se resuelven en una cápsula |
 | Trabajo de dueño (42 s) | cine e interfaz en la misma pieza | él se baja del auto; silla vacía que gira; papeles, avisos repetidos y tres hojas de cálculo; negro; el punto final se abre a claro; ticket que se escanea y se voltea en factura; camiones en el mapa que anochece; aviso sobre la toma; cierre de iris |
+| Casa (47 s) | un sistema se construye como una casa | techo que cae solo; plano que se desenrolla en claro y alguien se atora en una puerta; cimientos que se apagan y se encienden; cuartos que caen y prenden su ventana; pisos que entran girando bajo el techo; llave |
+| Atención que viene (47 s) | nadie quiere un menú | teclado que se desmorona; menú en rodillo que se aplasta y se vuelve respuesta; chat; caja que entra al camión; diadema que recibe tarjetas; globo pegado con cinta que se cae |
+| La cuenta (47 s) | ya pagas un sistema y no lo sabes | 200 puntos que siempre son los mismos: gente, relojes, cuadrícula, arena, engrane, barras |
+| Avión (44 s) | se revisa antes, no cayendo | picada que se congela y se rebobina; línea de revisión; tres instrumentos con aguja; turbina con los meses alrededor; motores encendidos |
+| Traje (42 s) | tu empresa creció y su sistema no | una esfera como cabeza del saco; aprieta, queda corto, lo amarran; cinta que rueda; tijera que parte la escena con todo y título |
 | Verbos (10–27 s) | Pídelo. Cocínalo. Cóbralo. Suéltalo. | la palabra actúa sobre un aparato real |
 
 ## Cómo inventar una nueva
@@ -44,3 +49,11 @@
 - Títulos grandes abajo, palabra por palabra; si la persona ocupa el centro, el título va al cielo y no le tapa la cabeza.
 - Alterna: cine → objeto en negro → cine → claro → mapa → oscuro → cine. Cierre de iris al logo.
 - La silla vacía cuenta «falta el único que sabe» sin mostrar a nadie.
+
+## Piezas largas para empresas (40–50 s)
+
+- Una sola comparación cotidiana, sostenida de principio a fin. Cada frase de la voz cambia **el mismo objeto**, no la escena completa.
+- Orden que funcionó: dolor con humor → lo que hacen mal hoy → cómo se hace bien (3 pasos) → qué hace la marca → pregunta para cerrar.
+- Vender el sistema y el equipo mensual: cimientos, permisos, respaldos, conexión con lo que ya usan. Nada de «te hago tu página».
+- Las cuentas que se digan deben poder comprobarse en pantalla (10 × 1 × 20 = 200); sin estadísticas inventadas.
+- Objeto armable: pedir a la IA las piezas separadas, de frente y del mismo ancho, para apilarlas en código.
