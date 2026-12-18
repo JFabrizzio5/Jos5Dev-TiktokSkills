@@ -13,6 +13,7 @@
 | Cometa (6 s, sin voz) | intro de marca | estela con vueltas de 360 alrededor de tres palabras; se clava al centro y nace el logo |
 | Mapa (19 s, sin voz) | ¿a dónde quieres llegar? | se teclea el destino («un negocio que no dependa de mí»), la ruta de siempre va en rojo con atorones, la de CometaX en azul; navegación en 3D; anochece desde la flecha; llegada |
 | Claro y oscuro (15 s, sin voz) | todos te buscan, hasta que lo prendes | avisos que desbordan un celular real; sol ↔ luna; el sol se vuelve la perilla de un interruptor; todo pasa a oscuro y los avisos se resuelven en una cápsula |
+| Trabajo de dueño (42 s) | cine e interfaz en la misma pieza | él se baja del auto; silla vacía que gira; papeles, avisos repetidos y tres hojas de cálculo; negro; el punto final se abre a claro; ticket que se escanea y se voltea en factura; camiones en el mapa que anochece; aviso sobre la toma; cierre de iris |
 | Verbos (10–27 s) | Pídelo. Cocínalo. Cóbralo. Suéltalo. | la palabra actúa sobre un aparato real |
 
 ## Cómo inventar una nueva
@@ -36,3 +37,10 @@
 - Cada palabra se lee al menos 0.6 s quieta.
 - Alterna denso y vacío; una sección en blanco a la mitad despierta la vista.
 - Cierre de ~2 s: logo que gira, nombre y dirección.
+
+## Mezclar con tomas de cine
+
+- La interfaz **entra en la historia**: avisos sobre la toma, objetos en primer plano con la toma desenfocada y oscurecida detrás.
+- Títulos grandes abajo, palabra por palabra; si la persona ocupa el centro, el título va al cielo y no le tapa la cabeza.
+- Alterna: cine → objeto en negro → cine → claro → mapa → oscuro → cine. Cierre de iris al logo.
+- La silla vacía cuenta «falta el único que sabe» sin mostrar a nadie.
