@@ -15,7 +15,6 @@ Todo vive en `Jos5dev-Presentacion` (Remotion, 1080×1920, 60 cuadros por segund
    de frente, fotografía de producto, sin manos, marcas ni sombra. Así salen de la misma familia.
 3. `objetos-cortar.py hoja.png a b c d` los separa a `cine-public/obj/`.
 4. Celular de frente: pantalla negra y lisa; la interfaz va debajo y el marco encima en modo *pantalla*.
-5. Los emojis de Apple salen directo con su tipografía; hasta ~160 px se ven nítidos.
 
 ## Sonido
 

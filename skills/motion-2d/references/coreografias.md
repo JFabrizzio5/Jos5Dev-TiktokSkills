@@ -6,11 +6,13 @@
 |---|---|---|
 | Solo texto (5 s) | Tu negocio se atora, se repite, se arregla, fluye | las letras se amontonan; el renglón se multiplica; gira 360 y cambia de palabra; onda que recorre las letras |
 | Así trabajamos (28 s) | cuatro pasos | dial de números que gira por paso; estorbos que caen y rebotan; brújula, moneda y reloj; pantalla real que se arma por piezas; llave que la enciende; taza |
-| El caminito (11 s, sin voz) | un pedido se atiende solo mientras duermes | celular entra girando; la notificación vibra, crece y se sale; se vuelve la primera parada de un camino con emojis; el último círculo se abre a blanco; textos en rodillo |
+| El caminito (11 s, sin voz) | un pedido se atiende solo mientras duermes | celular entra girando; la notificación vibra, crece y se sale; se vuelve la primera parada de un camino con iconos; el último círculo se abre a blanco; textos en rodillo |
 | Órbitas (28 s) | todo gira alrededor de ti | esferas que se enganchan; si tú paras, se caen; un cometa las ordena; tú sales y sigue girando |
 | Dominós (8 s) | ¿qué pasa si mañana no vas? | fichas recargadas en «Tú»; se va y caen una a una en silencio; se rebobina y ya se paran solas |
 | Pastilla (10 s) | no necesitas saber qué pedir | un campo que teclea y borra, gira, se vuelve botón y llena la pantalla |
 | Cometa (6 s, sin voz) | intro de marca | estela con vueltas de 360 alrededor de tres palabras; se clava al centro y nace el logo |
+| Mapa (19 s, sin voz) | ¿a dónde quieres llegar? | se teclea el destino («un negocio que no dependa de mí»), la ruta de siempre va en rojo con atorones, la de CometaX en azul; navegación en 3D; anochece desde la flecha; llegada |
+| Claro y oscuro (15 s, sin voz) | todos te buscan, hasta que lo prendes | avisos que desbordan un celular real; sol ↔ luna; el sol se vuelve la perilla de un interruptor; todo pasa a oscuro y los avisos se resuelven en una cápsula |
 | Verbos (10–27 s) | Pídelo. Cocínalo. Cóbralo. Suéltalo. | la palabra actúa sobre un aparato real |
 
 ## Cómo inventar una nueva
