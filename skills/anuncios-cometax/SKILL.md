@@ -14,6 +14,7 @@ más reciente, y después se actualiza esta skill.
 | escribir o revisar guiones | [references/guion.md](references/guion.md) |
 | justificar una técnica o citar un estudio | [references/psicologia.md](references/psicologia.md) |
 | hacer voz, tomas, escenas, armado y render | [references/produccion.md](references/produccion.md) |
+| hacer una motion graphic completa | [references/motion.md](references/motion.md) |
 
 ## 1. Antes de escribir
 
@@ -105,7 +106,7 @@ ahí corregir no cuesta. Si pidió hacerlo ya, hazlo y acompáñalo con el guion
 - No prometer multiplicadores («x10») ni que «nunca falla»: se dice «está diseñado para cuando algo falle».
 - Un asistente que lee contratos **no sustituye a un abogado**.
 - **Licencia de la voz:** confirma que el plan permite uso comercial antes de pautar. Con plan gratis o un modelo no comercial, es borrador,
-  y se le avisa.
+  y se le avisa. En ElevenLabs lo generado con el plan gratis no se vuelve comercial al pagar después: hay que generarlo otra vez.
 - Clonar su voz, generar su cara con IA o usar marcas ajenas: solo con su permiso.
 
 **Tomas con IA (Higgsfield):** antes de generar, cotiza **por video** (créditos y pesos, con ~30 % de margen por repeticiones) y espera su sí. Di
