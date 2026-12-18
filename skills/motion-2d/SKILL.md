@@ -1,11 +1,11 @@
 ---
 name: motion-2d
-description: Motion graphics 2D verticales de CometaX en código (Remotion) con el estilo aprobado - negro, letra tipo Apple, palabras que hacen lo que dicen, objetos reales recortados que giran 360, celular con notificación, caminito de paradas, app de mapas con dudas de negocio, cambio de modo claro a oscuro, transiciones entre textos, intros de logo sin voz, ganchos y call to action. Úsala SIEMPRE que pida una motion graphic, animación de solo texto, animación de 5 o 10 segundos, intro de marca, "algo tipo Apple", "con giros 360", "como la del caminito", "como la de los pasos", "que se vea dinámico", tipografía cinética, o animar una idea sin grabar, aunque no diga "skill". Para anuncios narrados con tomas reales usa anuncios-cometax; para editar videos hablados, edicion-tiktok.
+description: Motion graphics 2D verticales de CometaX en código (Remotion) con el estilo aprobado - negro, letra tipo Apple, palabras que hacen lo que dicen, objetos reales recortados que giran 360, celular con notificación, caminito de paradas, app de mapas con dudas de negocio, cambio de modo claro a oscuro, transiciones entre textos, intros de logo sin voz, ganchos y call to action. Úsala SIEMPRE que pida una motion graphic, animación de solo texto, animación de 5 o 10 segundos, intro de marca, "algo tipo Apple", "con giros 360", "como la del caminito", "como la de los pasos", "que se vea dinámico", tipografía cinética, anuncio para empresas con una comparación («como construir una casa»), o animar una idea sin grabar, aunque no diga "skill". Para anuncios narrados con tomas reales usa anuncios-cometax; para editar videos hablados, edicion-tiktok.
 ---
 
 # Motion graphics 2D de CometaX
 
-Piezas de 5 a 30 s hechas en código, sin plantillas ni música de terceros. La vara que puso: **«CometaX es el Apple del software»**,
+Piezas de 5 a 50 s hechas en código, sin plantillas ni música de terceros. La vara que puso: **«CometaX es el Apple del software»**,
 solo en imagen y marketing. Lo aprobado y lo rechazado vienen de sus correcciones; si pide otra cosa, manda lo más reciente.
 
 | Cuando vayas a… | Lee |
@@ -13,7 +13,7 @@ solo en imagen y marketing. Lo aprobado y lo rechazado vienen de sus correccione
 | escoger la idea y la coreografía | [references/coreografias.md](references/coreografias.md) |
 | conseguir objetos, voz, sonido, armar y revisar | [references/produccion.md](references/produccion.md) |
 | armar pantallas, notificaciones o mapas tipo iOS | [references/interfaz-apple.md](references/interfaz-apple.md) |
-| partir de algo que ya funciona | `assets/` (base común, iconos y cinco piezas completas) |
+| partir de algo que ya funciona | `assets/` (base común, `D2Serie`, iconos y ocho piezas completas) |
 
 ## Reglas que no se negocian
 
