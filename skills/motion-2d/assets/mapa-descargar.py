@@ -1,0 +1,5 @@
+import urllib.request,urllib.parse,json,sys
+b="19.4080,-99.1880,19.4420,-99.1520"   # CDMX: Chapultepec, Condesa, Roma, Juárez
+q=f'[out:json][timeout:90];(way["highway"~"^(motorway|trunk|primary|secondary|tertiary|residential|living_street|unclassified|motorway_link|trunk_link|primary_link|pedestrian)$"]({b});way["leisure"~"^(park|garden)$"]({b});way["landuse"~"^(grass|forest|recreation_ground)$"]({b});way["natural"~"^(water|wood)$"]({b});relation["leisure"="park"]({b});relation["natural"="water"]({b});way["building"]["building:levels"~"^([1-9][0-9])$"]({b}););out geom;'
+r=urllib.request.Request('https://overpass-api.de/api/interpreter',data=urllib.parse.urlencode({'data':q}).encode(),headers={'User-Agent':'map-render/1.0'}); d=json.load(urllib.request.urlopen(r,timeout=120)); json.dump(d,open(sys.argv[1],'w')); print(len(d['elements']))
+from collections import Counter; print(Counter(e['tags'].get('highway') or e['tags'].get('leisure') or e['tags'].get('natural') or e['tags'].get('landuse') or 'edif' for e in d['elements']))

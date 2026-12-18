@@ -1,0 +1,5 @@
+"""Parte una hoja 2x2 con fondo transparente (generada en ChatGPT con fotos reales de referencia) en objetos sueltos. Uso: objetos-cortar.py hoja.png nombre1 nombre2 nombre3 nombre4"""
+import sys; from pathlib import Path; import cv2, numpy as np
+R = Path(__file__).resolve().parent.parent; a = cv2.imread(sys.argv[1], -1); m = (a[..., 3] > 24).astype(np.uint8); n, l, st, ce = cv2.connectedComponentsWithStats(cv2.dilate(m, np.ones((9, 9)))); H, W = m.shape; D = R / 'video/cine-public/obj'; D.mkdir(exist_ok=True)
+for q, nom in enumerate(sys.argv[2:]):
+    ids = [i for i in range(1, n) if st[i, 4] > 1500 and (ce[i][0] > W / 2) == (q % 2 == 1) and (ce[i][1] > H / 2) == (q > 1)]; mk = np.isin(l, ids); b = a.copy(); b[..., 3] = np.where(mk, a[..., 3], 0); ys, xs = np.where(b[..., 3] > 24); c = b[max(0, ys.min() - 4):ys.max() + 5, max(0, xs.min() - 4):xs.max() + 5]; cv2.imwrite(str(D / f'{nom}.png'), c); print(nom, c.shape[1], c.shape[0], 'semitransparente', round(float(((c[..., 3] > 24) & (c[..., 3] < 240)).mean()), 3))
