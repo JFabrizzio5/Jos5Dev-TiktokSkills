@@ -1,0 +1,3 @@
+#!/bin/zsh
+# Arma el audio/JSON de una pieza 2D, empaqueta en su propia carpeta y saca cuadros. Uso: d2-ver.sh <id> "0.5,1.2,…" → /tmp/d2-<id>.jpg
+cd "$(dirname $0)/.." && audio/cine/.venv/bin/python herramientas/verbos-armar.py $1 && cd video && npx tsc --noEmit -p . 2>&1 | grep "cine/"; rm -rf paq-$1 && npx remotion bundle src/cine/index.ts --out-dir paq-$1 --public-dir cine-public 2>&1 | grep -i error; D=/tmp/d2-$1; rm -rf $D; mkdir -p $D; node cine-cuadros.mjs paq-$1 $D $1 $2 2>&1 | tail -2; ffmpeg -v error -y -i $D/$1-%02d.jpg -vf "scale=-2:470,tile=8x3" -frames:v 1 /tmp/d2-$1.jpg; rm -rf paq-$1; echo /tmp/d2-$1.jpg
