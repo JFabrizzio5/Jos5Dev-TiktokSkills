@@ -67,3 +67,11 @@ una foto suya y con su permiso.
 4. Transcribe el resultado y compáralo con el guion.
 5. Hoja de cuadros cada ~2 s.
 6. Entrega con lo que no se comprobó. Publicar va con la skill `publicar-redes`.
+
+## 7. Aparatos reales con interfaz real
+
+1. **Capturas:** levanta el producto sobre una **copia** de su base (nunca la de trabajo), crea el caso con sus propias pantallas y captura cada estado con Chrome sin
+   ventana (390×845 @3 celular, 1180×820 @2 tableta, 1440×900 @2 laptop). Si la historia pasa de noche, desplaza el reloj del navegador.
+2. **Esquinas:** detecta la zona blanca de la foto, ajusta una recta a cada lado (sin las esquinas redondeadas ni la muesca) y cruza las rectas.
+3. **Escenas:** `video/src/cine/Verbos.tsx`; tiempos y guion en `anuncios/cine/verbos.py`; voz, golpes y bajo en `herramientas/verbos-armar.py`.
+4. Guarda autor y liga de cada foto en `creditos.json`, y al terminar borra la copia de la base y apaga lo que levantaste.

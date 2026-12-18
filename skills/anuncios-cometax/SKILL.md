@@ -88,6 +88,7 @@ ahí corregir no cuesta. Si pidió hacerlo ya, hazlo y acompáñalo con el guion
 ## 6. Cómo se ve
 
 - **Tomas reales** con color de cine y cámara apenas lenta, alternadas con escenas planas.
+- **Aparatos e interfaces reales, no dibujados.** Foto real con tu sistema real en la pantalla (ver `motion.md`, familia A).
 - **Escenas 2D:** fondo negro (o muy claro), letra blanca, una sola cosa moviéndose, sincronizada con la palabra. Prefirió esto a lo 3D.
 - **Cierre 2D:** frase grande, logo plano en blanco, línea gris con lo que se vende y el sitio. Quieto y centrado.
 - **Movimiento:** las palabras entran de borrosas a nítidas con un leve ascenso, sin rebotes; siempre hay un empuje lento de cámara, menos en
