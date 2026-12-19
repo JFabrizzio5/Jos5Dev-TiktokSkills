@@ -37,11 +37,41 @@ los clips limpios se mandan a Higgsfield como referencia para la versión final.
 10. **No inventar** cifras reales, clientes ni promesas de plazo. Los nombres y montos en pantalla son de ejemplo; dilo al entregar.
 11. **Clip limpio siempre.** El mp4 de la toma va sin texto ni sonido en `cine-public/tresd/`; la tipografía, la voz y el cierre van encima.
 
-## Variante: solo texto
+## Ritmo: un corte cada tres segundos o menos
 
-Le gustan igual, de 15 a 17 s y sin voz, con sonido en cada golpe (`D2Letras.tsx`: renglón que sale de una ranura, cifra de rodillos). Una sola
-idea visual por pieza: la cuenta que se arma (5 min × 20 × 24 = 40 h), el nombre de archivo que crece hasta tapar la pantalla, «urgente»
-repetido que esconde «lo importante». Negro, Inter, blanco y gris. Arranca con la primera frase ya puesta en el cuadro 0.
+Le gusta el formato, «pero un poco más de dopamina». Cada cambio de título es un corte de encuadre (`Toma3D` ya lo hace con `bn`), y cada 8–10 s entra
+una **toma real de ~1 s** en blanco y negro (`real={({V, p}) => [['firma', entra, sale, segundo]]}`). Que la toma diga lo mismo que la voz, y que no tape
+el dato que se está leyendo.
+
+## Variante: texto con tomas reales
+
+De 15 a 17 s. Ya **no va solo texto**: detrás hay gente real (`Real`), cortada cada 0.6–1 s en lo tenso y 1–1.5 s en lo tranquilo, con voz. Una sola idea
+por pieza: la cuenta que se arma (5 min × 20 × 24 = 40 h), el nombre de archivo que crece, «urgente» que esconde «lo importante».
+
+## Variante: manifiesto
+
+Objetos y oficios bien hechos, voz corta («Para el que repite, hasta que sale»), montaje rápido en la palabra clave y cierre en lo que hacemos por ellos.
+Nunca famosos ni frases atribuidas a nadie. Guion propio, no el de otra marca.
+
+## Tomas reales: objetos, no gente ajena
+
+Regla suya: **objetos, manos y lugares de México o Estados Unidos**; nada de personas de otros países. Si sale alguien, que sea él o su equipo en sus
+propias tomas. No supongas de dónde es una persona por cómo se ve: mejor un objeto.
+
+- **Coverr** (uso comercial, sin crédito obligatorio): `https://cdn.coverr.co/videos/coverr-<slug>/1080p.mp4`. Tiene Reforma, el Monumento a la Revolución y el Golden Gate.
+- **Mixkit**: solo las que dicen «Stock Video Free License» (muchas son «Restricted»). Bájalas despacio: si responde 429, espera; no lo fuerces.
+- Guarda la liga en `lic.txt` y revisa segundo a segundo: marcas de reloj y de herramienta, playeras con groserías, letreros.
+- Convierte a 1080×1920 de cuatro en cuatro, no todas juntas: ahogan la Mac.
+
+## Voz
+
+- **Nunca lo cambies a una voz de relleno sin decírselo antes**: se molestó tres veces. Si no hay créditos, avisa y busca otra voz buena.
+- La que quedó: **Cruz** en Google AI Studio (`aistudio.google.com/generate-speech`, gratis con su cuenta), con este estilo: «Native Mexican Spanish narrator from
+  Mexico City, premium commercial voiceover, serious, calm, confident, warm, unhurried, short pause at every period». Un guion completo por generación, se baja el
+  WAV y se parte con `partir-voz.py` (v1 y v2 pueden ser el mismo archivo). Si la imagen ya está hecha, `encajar-voz.py`.
+- Se dice **«Cométax»**, con acento en la é y sin prisa: escríbelo así en el texto.
+- No juntes cuentas gratis de un servicio para sumar créditos.
+- Precios: solo los vigentes de la web, con su vigencia en chico.
 
 ## Cómo trabajar
 
