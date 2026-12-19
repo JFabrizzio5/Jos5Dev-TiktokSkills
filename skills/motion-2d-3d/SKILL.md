@@ -58,6 +58,9 @@ Nunca famosos ni frases atribuidas a nadie. Guion propio, no el de otra marca.
 Regla suya: **objetos, manos y lugares de México o Estados Unidos**; nada de personas de otros países. Si sale alguien, que sea él o su equipo en sus
 propias tomas. No supongas de dónde es una persona por cómo se ve: mejor un objeto.
 
+- **Primero las tomas que ellos grabaron** (manejar, bajarse del coche, azotea, laptop), en blanco y negro y **sin audio**. Las de archivo solo completan.
+- En una escena 3D con violeta usa `<Toma3D bn tinta>`: deja el color de la escena (el tren, el foco) y las tomas reales siguen en blanco y negro.
+- Al partir la voz, transcribe cada pedazo: una frase corta al final («Con más vagones») se puede pasar a la siguiente y salir tarde.
 - **Coverr** (uso comercial, sin crédito obligatorio): `https://cdn.coverr.co/videos/coverr-<slug>/1080p.mp4`. Tiene Reforma, el Monumento a la Revolución y el Golden Gate.
 - **Mixkit**: solo las que dicen «Stock Video Free License» (muchas son «Restricted»). Bájalas despacio: si responde 429, espera; no lo fuerces.
 - Guarda la liga en `lic.txt` y revisa segundo a segundo: marcas de reloj y de herramienta, playeras con groserías, letreros.

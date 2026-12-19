@@ -1,7 +1,7 @@
 // «Público en general» (41 s): programa de lealtad. Escena 3D en video/tresd/publico.js.
 import React from 'react';
 import {Tit, Toma3D} from './D2Toma3D';
-export const Publico: React.FC = () => <Toma3D bn id="publico" real={({V, p}) => [['plancha', p(1, 'cada') - 0.05, p(1, 'cada') + 1.0, 4], ['glorieta', p(3, 'dejo') - 0.05, p(3, 'dejo') + 0.85, 4], ['celular', p(4, 'escribes') - 0.1, p(4, 'escribes') + 0.85, 5], ['barro', p(5, 'reconocer') - 0.05, p(5, 'reconocer') + 0.8, 4]]} titulos={({V, p}) => ([
+export const Publico: React.FC = () => <Toma3D bn id="publico" real={({V, p}) => [['plancha', p(1, 'cada') - 0.05, p(1, 'cada') + 1.0, 4], ['seva', p(3, 'dejo') - 0.05, p(3, 'dejo') + 0.85, 4], ['celular', p(4, 'escribes') - 0.1, p(4, 'escribes') + 0.85, 5], ['barro', p(5, 'reconocer') - 0.05, p(5, 'reconocer') + 0.8, 4]]} titulos={({V, p}) => ([
   [p(0, 'para') - 0.1, 108, [['¿Cómo se llama', 0.05, 'sube'], ['tu *mejor *cliente?', p(0, 'tu'), 'lado']]], [V[1] - 0.15, 112, [['Para tu sistema:', p(0, 'para'), 'sube', 0.85], ['público en general.', p(0, 'publico') - 0.05, 'maquina', 0.95]]],
   [p(1, 'y') + 0.3, 112, [['Compra', V[1], 'lado'], ['cada semana.', p(1, 'cada'), 'abre']]], [V[2] - 0.15, 112, [['Nadie', p(1, 'nadie') - 0.05, 'golpe', 1.2], ['se lo reconoce.', p(1, 'se') - 0.03, 'sube']]],
   [p(2, 'cada') - 0.1, 112, [['Dale una cuenta', V[2], 'lado'], ['*con *su *nombre.', p(2, 'con'), 'voltea']]], [p(2, 'y') - 0.1, 124, [['Cada visita *suma.', p(2, 'cada'), 'sube', 0.9]]], [V[3] - 0.15, 108, [['Su beneficio', p(2, 'su', 2), 'sube'], ['se calcula solo.', p(2, 'se'), 'lado']]],

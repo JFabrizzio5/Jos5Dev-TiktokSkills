@@ -30,8 +30,11 @@ al dueño de toda la vida. Escribe «Cometax» en el texto de la voz para que lo
 | rag | biblioteca del mundo y el archivero de tu empresa | quien oyó hablar de IA | «Primero busca. Luego contesta.» |
 | credito3d | tarjetero giratorio | quien vende a crédito (solo registro, no mueve dinero) | «Ves su historial. No su cara.» |
 | publico | ticket sin nombre, tarjetas que sostienen el negocio como columnas | lealtad | «Es reconocer a quien te sostiene.» |
+| precios | etiquetas colgantes: «Precio: por inbox» se voltea y enseña el precio | venta directa | «Aquí no. Te lo digo de una vez.» |
+| tren | tren sobre vías viejas; los tramos nuevos caen sin que frene | modernizar sin parar | «Cambiamos las vías, contigo en marcha.» |
+| lupita | un foco con nombre al que están conectados todos los cables de la oficina | depender de una persona | «Tenías una persona cansada.» |
 
-Ideas libres: tablero de vuelos, cocina de restaurante, orquesta, invernadero, tren que cambia de vía, caja de herramientas, faro, puerto
+Ideas libres: tablero de vuelos, cocina de restaurante, orquesta, invernadero, caja de herramientas, faro, puerto
 de contenedores, máquina expendedora, cancha.
 
 ## Para que tenga alcance
