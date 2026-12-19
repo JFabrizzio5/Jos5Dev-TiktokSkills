@@ -47,6 +47,8 @@ bóveda y papelito en `llaves.js`.
 ## Lo que ya mordió
 
 - `t.p(i, 'no')` busca por **inicio de palabra**: «no» encuentra primero «Nosotros», y «un» encuentra «una». Usa el tercer argumento (vez).
+- Cambiar el color de una luz con un `if` (día a noche) deja un salto en un solo cuadro: se funde con `lerp`. Para corregirlo basta rehacer ese tramo (`--a --b`) y empalmar.
+- Espera a que termine el clip antes de empaquetar; si no, el paquete copia un mp4 a medias.
 - Un nombre de componente repetido en `Plano2D.tsx` rompe el paquete completo. No edites fuentes mientras `terminar3d.sh` empaqueta.
 - Las esperas con `pgrep` llevan `^node`; si no, dos videos en cola se quedan esperándose entre sí.
 - Etiquetas junto a una luz puntual se lavan: más emisión y color base oscuro.
