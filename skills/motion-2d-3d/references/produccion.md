@@ -11,7 +11,7 @@ node tresd/render.mjs <id> /tmp/x --t 1,4,9,14 --n 28 --k .4     # fotos de prue
 # 3. títulos (D2<Nombre>.tsx) y golpes (anuncios/cine/d2/d-<id>.py)
 python3 herramientas/registrar.py Componente:D2Archivo:<id>
 herramientas/toma3d.sh <id>                                      # clip limpio con 64 pasadas (~11 min por 40 s)
-herramientas/render2d.sh paquete && herramientas/render2d.sh d-<id>
+herramientas/terminar3d.sh <id> <nombre-archivo>                 # monta, transcribe, busca parpadeos y sube a borradores
 ```
 
 - **ElevenLabs recuerda el texto anterior:** selecciona todo antes de escribir y mira el contador de caracteres antes de generar. Cobra un

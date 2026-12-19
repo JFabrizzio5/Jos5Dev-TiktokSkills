@@ -38,7 +38,7 @@ los clips limpios se mandan a Higgsfield como referencia para la versión final.
 
 1. Metáfora y guion de ocho frases (350–490 caracteres). 2. Voz y `tiempos.py`. 3. Escena en `tresd/<id>.js`, atada a las palabras con
 `t.p(frase, 'palabra')`. 4. Tira de 16 fotos (sale en segundos) y corrige **antes** de renderizar. 5. Títulos en `D2<Nombre>.tsx` y golpes
-en `d-<id>.py`. 6. `toma3d.sh <id>` en segundo plano mientras escribes la siguiente; la GPU atiende una a la vez. 7. `render2d.sh`,
-revisión y entrega de cada video en cuanto salga.
+en `d-<id>.py`. 6. `toma3d.sh <id>` en segundo plano mientras escribes la siguiente; la GPU atiende una a la vez. 7. `terminar3d.sh` y entrega de cada
+video en cuanto salga. Una sola cola de render; no lances esperas cruzadas.
 
 Regla nueva que dé, va aquí; si contradice algo, se reemplaza.

@@ -22,10 +22,20 @@ al dueño de toda la vida. Escribe «Cometax» en el texto de la voz para que lo
 | reloj | reloj que se despieza en engranes | dueño tradicional | «Tú, nada más ves la hora.» |
 | mesa3d | mapa que se levanta con doce locales | varias sucursales | «Lo demás, lo ves desde aquí.» |
 | servilleta | dibujo a tinta que se vuelve producto | quien empieza | «Una servilleta, no cobra.» |
+| duenos | dos pilas de monedas: torre de moda que se cae y edificio en orden | dueño que compra por moda | «No gastó más. Gastó en orden.» |
+| hoja | hoja de cálculo cuyas celdas se caen al vacío | quien lleva todo en una tabla | «Pero ya no se cae.» |
+| iceberg | mar que se vuelve transparente y deja ver el hielo | quien compra por precio | «Sin sorpresas debajo del agua.» |
 | llaves | contraseña pegada y bóveda | seguridad, equipos | «No vendemos miedo. Vendemos que duermas.» |
 
 Ideas libres: tablero de vuelos, cocina de restaurante, orquesta, invernadero, tren que cambia de vía, caja de herramientas, faro, puerto
 de contenedores, máquina expendedora, cancha.
+
+## Para que tenga alcance
+
+- La primera frase pica o divide sin insultar, y se entiende sin sonido: «Hay dueños que gastan menos que tú en tecnología. Y les va mejor.»
+- En los primeros dos segundos ya pasa algo: cae, se apila, se dibuja.
+- Un momento para volver a ver: la torre que se cae, «Acceso concedido. ¿A quién?».
+- Cierra con una pregunta fácil de contestar en comentarios («¿Cuál de los dos eres tú?»), no solo con el sitio.
 
 ## Públicos
 

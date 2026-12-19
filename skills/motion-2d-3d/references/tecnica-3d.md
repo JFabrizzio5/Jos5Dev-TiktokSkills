@@ -46,6 +46,11 @@ bóveda y papelito en `llaves.js`.
 
 ## Lo que ya mordió
 
+- `t.p(i, 'no')` busca por **inicio de palabra**: «no» encuentra primero «Nosotros», y «un» encuentra «una». Usa el tercer argumento (vez).
+- Un nombre de componente repetido en `Plano2D.tsx` rompe el paquete completo. No edites fuentes mientras `terminar3d.sh` empaqueta.
+- Las esperas con `pgrep` llevan `^node`; si no, dos videos en cola se quedan esperándose entre sí.
+- Etiquetas junto a una luz puntual se lavan: más emisión y color base oscuro.
+
 - Dos huecos que se cruzan en una `placa` borran los dos.
 - Texto en la tapa de un cilindro sale girado 90°: `rotation.y = Math.PI / 2`.
 - Con un objeto ya girado en X, para que gire de frente se usa su eje Y local.
