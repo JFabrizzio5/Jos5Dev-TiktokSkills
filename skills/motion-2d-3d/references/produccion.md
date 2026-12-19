@@ -1,0 +1,35 @@
+# Producción
+
+Todo vive en `~/Documents/GitHub/Jos5dev-Presentacion`. Lee su `README.md`; `assets/` es copia de referencia.
+
+```bash
+# 1. guion en anuncios/cine/guia.py  →  voz de Alberto en ElevenLabs (una generación con todo el guion; bajar las dos versiones)
+audio/cine/.venv/bin/python herramientas/partir-voz.py <id>      # escoge versión y parte por frases
+audio/cine/.venv/bin/python herramientas/tiempos.py <id>         # segundo de cada palabra; PAUSA = aire para leer o ver
+# 2. escena en video/tresd/<id>.js (desde video/)
+node tresd/render.mjs <id> /tmp/x --t 1,4,9,14 --n 28 --k .4     # fotos de prueba
+# 3. títulos (D2<Nombre>.tsx) y golpes (anuncios/cine/d2/d-<id>.py)
+python3 herramientas/registrar.py Componente:D2Archivo:<id>
+herramientas/toma3d.sh <id>                                      # clip limpio con 64 pasadas (~11 min por 40 s)
+herramientas/render2d.sh paquete && herramientas/render2d.sh d-<id>
+```
+
+- **ElevenLabs recuerda el texto anterior:** selecciona todo antes de escribir y mira el contador de caracteres antes de generar. Cobra un
+  crédito por carácter con sus dos versiones. El plan gratis no tiene licencia comercial: avísalo antes de pautar. No abrir cuentas para
+  juntar créditos ni comprar planes.
+- **Cambiar la voz de un video ya renderizado:** `encajar-voz.py` mueve cada oración al segundo de la anterior y `cambiar-audio.sh` la pone
+  sin volver a renderizar.
+- **Imágenes de ChatGPT:** sin límite si hacen falta objetos reales; fondo negro y `objetos-cortar-negro.py`.
+
+## Revisión antes de entregar
+
+1. Tira de 16 fotos: ¿se entiende sin sonido?, ¿algo tapa el título?, ¿algo se corta en la orilla?
+2. Transcribe el audio final. Si falta una frase, transcribe ese tramo aparte: casi siempre es del transcriptor (salta cerca del segundo 28).
+3. Compara cada cuadro con el siguiente: un pico aislado es un parpadeo.
+4. Volumen entre −14 y −16 LUFS.
+
+## Entrega
+
+Copia en `anuncios/vista/cometax-<nombre>.mp4`, página de borradores (`subir-borradores.sh`), respaldo en el VPS y **un mensaje por cada
+video terminado**, con el archivo. Di qué no se ha visto en movimiento ni escuchado. Para Higgsfield: clip limpio, primer y último cuadro y una
+línea de qué pasa. No generes ahí sin que lo pida, y cotiza antes.

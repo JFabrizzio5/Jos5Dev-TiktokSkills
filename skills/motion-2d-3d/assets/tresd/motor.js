@@ -1,0 +1,51 @@
+// Motor de estudio por acumulación: cada cuadro es el promedio de N pasadas con la luz, el lente, el subpíxel y el tiempo movidos un poco.
+// Eso da sombras suaves, oclusión, profundidad de campo, antialias y desenfoque de movimiento reales, sin trazador de rayos.
+import * as T from 'three';
+export const hal = (i, b) => { let f = 1, r = 0; for (i++; i > 0; i = Math.floor(i / b)) { f /= b; r += f * (i % b); } return r; };
+export const fij = (a, b = 0, c = 1) => Math.min(c, Math.max(b, a)); export const mez = (a, b, k) => a + (b - a) * k;
+export const iv = (s, a, b, e = (x) => x * x * (3 - 2 * x)) => e(fij((s - a) / (b - a)));
+export const SAL = (x) => 1 - (1 - x) ** 4, ENT = (x) => x ** 3, E = (x) => (x < .5 ? 8 * x ** 4 : 1 - (-2 * x + 2) ** 4 / 2);
+export const azar = (i) => { const v = Math.sin(i * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); };
+/** Caída con peso: 1 arriba → 0 asentado, con un rebote mínimo. */
+export const cae = (s, t, d = .6) => { const q = (s - t) / d; if (q <= 0) return 1; if (q < 1) return 1 - q * q * (3 - 2 * q) ** .6; const k = q - 1; return k < .5 ? .012 * Math.sin(Math.PI * k / .5) : 0; };
+export const barro = (c, o = {}) => new T.MeshPhysicalMaterial({color: c, roughness: .55, clearcoat: .25, clearcoatRoughness: .5, envMapIntensity: .55, ...o});
+export const luz = (c, k = 3) => new T.MeshBasicMaterial({color: new T.Color(c).multiplyScalar(k)});
+/** Modo plano: 1 = ilustración 2D (solo color, sin luz ni sombra), 0 = 3D. Todos los materiales comparten este valor. */
+export const PLANO = {value: 0};
+const aplana = (m) => { if (!m.isMeshPhysicalMaterial || m.userData.listo) return; m.userData.listo = true; const k0 = m.userData.kPlano, k = k0 ? `vec3(${k0.toFixed(3)})` : 'vec3(1.13,1.08,1.16)'; m.onBeforeCompile = (s) => { s.uniforms.uPlano = PLANO; s.fragmentShader = 'uniform float uPlano;\n' + s.fragmentShader.replace('#include <opaque_fragment>', `outgoingLight = mix(outgoingLight, diffuseColor.rgb * ${k}, uPlano);\n#include <opaque_fragment>`); }; m.customProgramCacheKey = () => 'plano' + k; };
+const V = 'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}';
+const sh = (f, un, o = {}) => new T.ShaderMaterial({vertexShader: V, fragmentShader: 'varying vec2 u;' + f, uniforms: un, depthTest: false, depthWrite: false, ...o});
+export function motor({w, h}) {
+  const cv = document.createElement('canvas'), r = new T.WebGLRenderer({canvas: cv, antialias: false, preserveDrawingBuffer: true, powerPreference: 'high-performance'}); r.setPixelRatio(1); r.setSize(w, h, false); r.shadowMap.enabled = true; r.shadowMap.type = T.PCFShadowMap; r.toneMapping = T.NoToneMapping; r.autoClear = false; const gl = r.getContext(); gl.getExtension('EXT_float_blend'); gl.getExtension('EXT_color_buffer_float');
+  const rt = (a, b, t = T.HalfFloatType, d = false) => new T.WebGLRenderTarget(a, b, {type: t, depthBuffer: d, minFilter: T.LinearFilter, magFilter: T.LinearFilter}); const pas = rt(w, h, T.HalfFloatType, true), acc = rt(w, h, T.FloatType); acc.texture.minFilter = acc.texture.magFilter = T.NearestFilter;
+  const q = new T.Mesh(new T.PlaneGeometry(2, 2)), qs = new T.Scene(), qc = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1); q.frustumCulled = false; qs.add(q); const pinta = (m, d) => { q.material = m; r.setRenderTarget(d); r.render(qs, qc); };
+  const suma = sh('uniform sampler2D a;uniform float k;void main(){gl_FragColor=vec4(min(texture2D(a,u).rgb,vec3(40.))*k,k);}', {a: {value: pas.texture}, k: {value: 1}}, {blending: T.CustomBlending, blendSrc: T.OneFactor, blendDst: T.OneFactor, blendEquation: T.AddEquation, transparent: true});
+  const L = 6, baj = [], sub = []; for (let i = 0; i < L; i++) { baj.push(rt(Math.max(2, w >> (i + 1)), Math.max(2, h >> (i + 1)))); sub.push(rt(Math.max(2, w >> (i + 1)), Math.max(2, h >> (i + 1)))); }
+  const mBri = sh('uniform sampler2D a;uniform float um;void main(){vec3 c=texture2D(a,u).rgb;float m=max(c.r,max(c.g,c.b));float k=smoothstep(um,um*2.,m);gl_FragColor=vec4(min(c,vec3(12.))*k,1.);}', {a: {value: acc.texture}, um: {value: 1.15}});
+  const G = 'vec3 g(sampler2D a,vec2 u,vec2 p){vec3 c=texture2D(a,u).rgb*.25;c+=(texture2D(a,u+p*vec2(1,0)).rgb+texture2D(a,u-p*vec2(1,0)).rgb+texture2D(a,u+p*vec2(0,1)).rgb+texture2D(a,u-p*vec2(0,1)).rgb)*.125;c+=(texture2D(a,u+p).rgb+texture2D(a,u-p).rgb+texture2D(a,u+p*vec2(1,-1)).rgb+texture2D(a,u-p*vec2(1,-1)).rgb)*.0625;return c;}';
+  const mBaj = sh(G + 'uniform sampler2D a;uniform vec2 p;void main(){gl_FragColor=vec4(g(a,u,p),1.);}', {a: {value: null}, p: {value: new T.Vector2()}}), mSub = sh(G + 'uniform sampler2D a,b;uniform vec2 p;uniform float k;void main(){gl_FragColor=vec4(texture2D(b,u).rgb+g(a,u,p)*k,1.);}', {a: {value: null}, b: {value: null}, p: {value: new T.Vector2()}, k: {value: .85}});
+  // Khronos PBR Neutral: conserva el color de marca en las zonas claras.
+  const mFin = sh(`uniform sampler2D a,b;uniform float ex,kb,vi,f,sat;float rn(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233))+f)*43758.5453);}
+    vec3 neu(vec3 c){float s=.76,d=.15;float x=min(c.r,min(c.g,c.b));float o=x<.08?x-6.25*x*x:.04;c-=o;float p=max(c.r,max(c.g,c.b));if(p<s)return c;float q=1.-s;float n=1.-q*q/(p+q-s);c*=n/p;float g=1.-1./(d*(p-n)+1.);return mix(c,vec3(n),g);}
+    vec3 sr(vec3 c){return mix(c*12.92,1.055*pow(max(c,0.),vec3(1./2.4))-.055,step(.0031308,c));}
+    void main(){vec4 t=texture2D(a,u);vec3 c=t.rgb/max(t.a,1e-4)+texture2D(b,u).rgb*kb;vec2 d=(u-.5)*vec2(.72,1.);c*=1.-vi*smoothstep(.22,.72,length(d));c*=ex;float l=dot(c,vec3(.2126,.7152,.0722));c=max(mix(vec3(l),c,sat),0.);c=sr(neu(c));c+=(rn(gl_FragCoord.xy)-.5)/190.;gl_FragColor=vec4(c,1.);}`, {a: {value: acc.texture}, b: {value: sub[0].texture}, ex: {value: 1}, kb: {value: .16}, vi: {value: .25}, f: {value: 0}, sat: {value: 1.08}});
+  // Estudio: cajas de luz grandes que solo se ven en los reflejos.
+  const estudio = (base = '#8f88b8', k = 1) => { const s = new T.Scene(); s.background = new T.Color(base).multiplyScalar(.3); const c = (col, i, x, y, z, a, b) => { const m = new T.Mesh(new T.PlaneGeometry(a, b), luz(col, i * k)); m.material.side = T.DoubleSide; m.position.set(x, y, z); m.lookAt(0, 0, 0); s.add(m); }; c('#ffffff', 5, 0, 9, 1, 8, 5); c('#ffffff', 4, -9, 3, 4, 3, 9); c('#c9bcff', 4, 9, 3, -3, 3, 10); c('#ffe3ef', 2.2, 5, 2, 9, 9, 2.4); c('#7a62ff', 3, -4, -3, -9, 12, 2); const g = new T.PMREMGenerator(r), e = g.fromScene(s, .02).texture; g.dispose(); return e; };
+  const clave = new T.DirectionalLight('#fff6ee', 2.4), domo = new T.DirectionalLight('#e9e6ff', 2.2); for (const l of [clave, domo]) { l.castShadow = true; l.shadow.mapSize.set(2048, 2048); l.shadow.bias = -.0005; l.shadow.normalBias = .03; }
+  const tmp = new T.Vector3(), dir = new T.Vector3(), ej = new T.Vector3(), ef = new T.Vector3();
+  function cuadro(e, t, f, N) {
+    if (e.motorListo !== true) { e.scene.add(clave, clave.target, domo, domo.target); if (!e.scene.environment) e.scene.environment = estudio(e.estudio, e.reflejo ?? 1); e.scene.environmentIntensity = e.ambiente ?? .42; e.scene.traverse((o) => { if (o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach(aplana); }); e.motorListo = true; }
+    r.setRenderTarget(acc); r.setClearColor(0, 0); r.clear();
+    for (let k = 0; k < N; k++) {
+      const tt = t + (hal(k, 2) - .5) * (e.obturador ?? .55) / 60; PLANO.value = e.plano?.(tt) ?? 0; e.update(tt); const cam = e.camera, foc = e.foco ?? ef.set(0, 0, 0), L2 = e.luces?.(tt) ?? {}; const R = e.radio ?? 14, cen = e.centro ?? foc;
+      clave.intensity = L2.clave ?? 2.4; domo.intensity = L2.domo ?? 2.2; clave.color.set(L2.cClave ?? '#fff6ee'); domo.color.set(L2.cDomo ?? '#e9e6ff');
+      dir.copy(e.sol ?? tmp.set(-.55, 1, .35)).normalize(); const a = hal(k, 3) * Math.PI * 2, b = Math.sqrt(hal(k, 5)) * (e.penumbra ?? .16); dir.x += Math.cos(a) * b; dir.z += Math.sin(a) * b; clave.target.position.copy(cen); clave.position.copy(cen).addScaledVector(dir.normalize(), R * 2);
+      const c1 = hal(k, 7), ph = hal(k, 11) * Math.PI * 2, st = Math.sqrt(c1), y = Math.sqrt(1 - c1 * .96); dir.set(Math.cos(ph) * st, y, Math.sin(ph) * st); domo.target.position.copy(cen); domo.position.copy(cen).addScaledVector(dir.normalize(), R * 2);
+      for (const l of [clave, domo]) { const c = l.shadow.camera; if (c.right !== R) { c.left = c.bottom = -R; c.right = c.top = R; c.near = .1; c.far = R * 4.2; c.updateProjectionMatrix(); } l.target.updateMatrixWorld(); }
+      const p0 = cam.position.clone(), q0 = cam.quaternion.clone(), ap = (e.apertura ?? 0) * (1 - PLANO.value) ** 2; if (ap) { const la = hal(k, 13) * Math.PI * 2, lr = Math.sqrt(hal(k, 17)) * ap, d = p0.distanceTo(foc); ej.set(1, 0, 0).applyQuaternion(q0); ef.set(0, 1, 0).applyQuaternion(q0); const fw = new T.Vector3(0, 0, -1).applyQuaternion(q0), pf = p0.clone().addScaledVector(fw, e.distFoco ?? fw.dot(foc.clone().sub(p0))); cam.position.addScaledVector(ej, Math.cos(la) * lr).addScaledVector(ef, Math.sin(la) * lr); const up = cam.up.clone(); cam.up.copy(ef); cam.lookAt(pf); cam.up.copy(up); void d; }
+      cam.setViewOffset(w, h, hal(k, 2) - .5, hal(k, 3) - .5, w, h); cam.updateMatrixWorld(); r.setRenderTarget(pas); r.setClearColor(0, 1); r.clear(); r.render(e.scene, cam); cam.position.copy(p0); cam.quaternion.copy(q0); suma.uniforms.k.value = 1 / N; pinta(suma, acc); }
+    const P = e.post?.(t) ?? {}; mBri.uniforms.um.value = P.umbral ?? 1.15; pinta(mBri, baj[0]); for (let i = 1; i < L; i++) { mBaj.uniforms.a.value = baj[i - 1].texture; mBaj.uniforms.p.value.set(1 / baj[i - 1].width, 1 / baj[i - 1].height).multiplyScalar(1.5); pinta(mBaj, baj[i]); }
+    let an = baj[L - 1]; for (let i = L - 2; i >= 0; i--) { mSub.uniforms.a.value = an.texture; mSub.uniforms.b.value = baj[i].texture; mSub.uniforms.p.value.set(1 / an.width, 1 / an.height); pinta(mSub, sub[i]); an = sub[i]; }
+    Object.assign(mFin.uniforms, {}); mFin.uniforms.ex.value = P.ex ?? 1; mFin.uniforms.kb.value = P.brillo ?? .16; mFin.uniforms.vi.value = (P.vineta ?? .22) * (1 - PLANO.value); mFin.uniforms.sat.value = P.sat ?? 1.08; mFin.uniforms.f.value = f % 7; pinta(mFin, null); }
+  return {r, gl, cv, cuadro, estudio, lee: (b) => { r.setRenderTarget(null); gl.readPixels(0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, b); return b; }};
+}
