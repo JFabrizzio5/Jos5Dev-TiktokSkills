@@ -48,6 +48,15 @@ el dato que se está leyendo.
 De 15 a 17 s. Ya **no va solo texto**: detrás hay gente real (`Real`), cortada cada 0.6–1 s en lo tenso y 1–1.5 s en lo tranquilo, con voz. Una sola idea
 por pieza: la cuenta que se arma (5 min × 20 × 24 = 40 h), el nombre de archivo que crece, «urgente» que esconde «lo importante».
 
+## Variante: 2D con un solo momento 3D
+
+Motion graphics plano de principio a fin (`D2Normal.tsx`: `Pieza`, `Caja`, `Marca`, `txt`) y **una** escena 3D de 4 a 6 s en la frase de la solución
+(`tresd/momentos.js`). Se renderiza solo esa ventana con `render.mjs --a --b`, en un minuto.
+
+- El último cuadro 2D dibuja la misma forma, en el mismo sitio y con el mismo tono que el primer cuadro 3D. `U` (111 px) es una unidad 3D con la cámara
+  plana a 36. Mide el color del clip y copia ese valor en el 2D.
+- Al levantarse, nada entra al cuarto de arriba: ahí va el título.
+
 ## Variante: manifiesto
 
 Objetos y oficios bien hechos, voz corta («Para el que repite, hasta que sale»), montaje rápido en la palabra clave y cierre en lo que hacemos por ellos.

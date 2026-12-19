@@ -33,6 +33,9 @@ al dueño de toda la vida. Escribe «Cometax» en el texto de la voz para que lo
 | precios | etiquetas colgantes: «Precio: por inbox» se voltea y enseña el precio | venta directa | «Aquí no. Te lo digo de una vez.» |
 | tren | tren sobre vías viejas; los tramos nuevos caen sin que frene | modernizar sin parar | «Cambiamos las vías, contigo en marcha.» |
 | lupita | un foco con nombre al que están conectados todos los cables de la oficina | depender de una persona | «Tenías una persona cansada.» |
+| nocontrates | una figura rara que no cabe en tres programas y cae en un hueco a su medida | quien duda de lo hecho a la medida | «No nos contrates. Si con un paquete te alcanza.» |
+| mismodato | un pedido copiado cuatro veces; un golpe imprime las cuatro hojas | operaciones y administración | «Lo escribes una vez.» |
+| comprador | tres cosas que te piden al comprar tu empresa se vuelven edificio | dueño ambicioso | «No tienes una empresa. Tienes un trabajo muy caro.» |
 
 Ideas libres: tablero de vuelos, cocina de restaurante, orquesta, invernadero, caja de herramientas, faro, puerto
 de contenedores, máquina expendedora, cancha.
