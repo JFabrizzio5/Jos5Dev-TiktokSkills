@@ -26,6 +26,10 @@ al dueño de toda la vida. Escribe «Cometax» en el texto de la voz para que lo
 | hoja | hoja de cálculo cuyas celdas se caen al vacío | quien lleva todo en una tabla | «Pero ya no se cae.» |
 | iceberg | mar que se vuelve transparente y deja ver el hielo | quien compra por precio | «Sin sorpresas debajo del agua.» |
 | llaves | contraseña pegada y bóveda | seguridad, equipos | «No vendemos miedo. Vendemos que duermas.» |
+| whats | celular de noche, la luna y el sol pasan, los mensajes salen de la pantalla | quien vende por mensaje | «Tú, dormido. Tu negocio, vendiendo.» |
+| rag | biblioteca del mundo y el archivero de tu empresa | quien oyó hablar de IA | «Primero busca. Luego contesta.» |
+| credito3d | tarjetero giratorio | quien vende a crédito (solo registro, no mueve dinero) | «Ves su historial. No su cara.» |
+| publico | ticket sin nombre, tarjetas que sostienen el negocio como columnas | lealtad | «Es reconocer a quien te sostiene.» |
 
 Ideas libres: tablero de vuelos, cocina de restaurante, orquesta, invernadero, tren que cambia de vía, caja de herramientas, faro, puerto
 de contenedores, máquina expendedora, cancha.

@@ -1,0 +1,6 @@
+// «El mensaje de las once» (31 s): automatización por WhatsApp. Escena 3D en video/tresd/whats.js.
+import React from 'react';
+import {Toma3D} from './D2Toma3D';
+export const Whats: React.FC = () => <Toma3D bn id="whats" titulos={({V, p}) => { const rw = V[2] - 0.5, claro = (s: number) => !(s > V[1] + 0.35 && s < rw + 0.35), o = {claro}; return [
+  [p(0, 'te') - 0.1, 124, [['11:04 p. m.', 0.1, 'maquina', 1.15]], o], [V[1] - 0.15, 104, [['Te llega', p(0, 'te'), 'lado'], ['un *WhatsApp.', p(0, 'whatsapp') - 0.1, 'golpe', 1.28]], o], [p(1, 'ya') - 0.02, 112, [['Si contestas', V[1], 'sube'], ['mañana…', p(1, 'manana') - 0.15, 'abre', 1.2]], o], [rw - 0.05, 112, [['ya compró', p(1, 'ya') + 0.05, 'golpe', 1.15], ['en otro lado.', p(1, 'en'), 'lado']], o],
+  [p(2, 'da') - 0.12, 100, [['Ahora imagina que', V[2], 'sube'], ['*se *contesta *solo.', p(2, 'se'), 'onda', 1.15]], o], [V[3] - 0.15, 104, [['Da precio, aparta', p(2, 'da'), 'voltea'], ['*y *cobra.', p(2, 'cobra') - 0.12, 'golpe', 1.5]], o], [V[4] - 0.15, 108, [['¿Es delicado?', V[3], 'tiembla'], ['Te lo pasa *a *ti.', p(3, 'te'), 'lado', 1.1]], o], [p(4, 'tu', 2) - 0.12, 150, [['Tú, dormido.', V[4], 'abre']], o], [V[5] - 0.45, 112, [['Tu negocio,', p(4, 'tu', 2), 'sube'], ['*vendiendo.', p(4, 'vendiendo'), 'cae', 1.4]], o]]; }} pie={({p}) => ['¿Cuántos dejaste en visto hoy?', p(5, 'cuantos'), 70]} />;

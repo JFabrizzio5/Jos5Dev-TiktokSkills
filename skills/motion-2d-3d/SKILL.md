@@ -23,16 +23,25 @@ los clips limpios se mandan a Higgsfield como referencia para la versión final.
    en su lugar). Nunca repitas mundo.
 2. **Toma continua.** Lo plano es la escena 3D vista con telefoto y sin luz. Solo se cose con uniones 2D si cambian de mundo (`D2Despegue`).
 3. **Guion, frases y voz nuevos en cada video.** Se molestó cuando se recicló audio. La voz es Alberto (ElevenLabs); si sale con voz guía, avísale.
-4. **Que no parezca 3D típico.** Barro lila claro, esmalte violeta, metal en detalles, sombras suaves, poca profundidad de campo, desenfoque
-   de movimiento. Nada de neón, plástico gris ni fondos negros con rejilla.
-5. **Violeta con medida.** Lo apagado va en lila gris; el violeta aparece cuando algo se enciende o se conecta. Rojo solo para la falla, ámbar
-   para la luz cálida o el pendiente.
+4. **Blanco y negro, serio.** Es lo último que decidió (18-dic, noche): negro, blanco y grises, como los primeros conceptos. Nada de dorado ni
+   latón, nada de pasteles, nada de ojitos ni tonos de papelería. En el motor: `sobrio: true` y `sat: 0` en `post`; en el título, `bn` en `<Toma3D>`.
+   El violeta queda solo en el logo del cierre. La primera tanda (barro lila con violeta) también le gustó: úsala si la pide por nombre.
+5. **El contraste hace de color.** Lo importante va blanco sobre negro (o al revés), lo que ya no cuenta baja a gris. Si el objeto y el fondo son
+   oscuros, uno de los dos cambia. Nada de título blanco sobre una luna o una hoja clara.
 6. **El título manda en el primer quinto.** Ahí no cae ni flota nada; si un objeto cruza, que pase rápido.
-7. **Dinámico.** Cada frase cambia algo: cae, se separa, se enciende, falla o se arma. La cámara nunca está quieta, pero tampoco marea.
-8. **Siempre queda claro:** consultora de software, basta con decir qué quieres, y hay mantenimiento cada mes. Cierre con una pregunta o
+7. **Títulos vivos** (`D2Vivo.tsx`). La palabra hace lo que dice, con gestos sobrios: sube, lado, voltea, abre, se teclea, se tacha. Dos tamaños por
+   bloque, `*palabra` en blanco y el resto en gris. Sin rebotes ni temblores.
+8. **Dinámico.** Cada frase cambia algo: cae, se separa, se enciende, falla o se arma. La cámara nunca está quieta, pero tampoco marea.
+9. **Siempre queda claro:** consultora de software, basta con decir qué quieres, y hay mantenimiento cada mes. Cierre con una pregunta o
    invitación corta bajo el logo.
-9. **No inventar** cifras reales, clientes ni promesas de plazo. Los nombres y montos en pantalla son de ejemplo; dilo al entregar.
-10. **Clip limpio siempre.** El mp4 de la toma va sin texto ni sonido en `cine-public/tresd/`; la tipografía, la voz y el cierre van encima.
+10. **No inventar** cifras reales, clientes ni promesas de plazo. Los nombres y montos en pantalla son de ejemplo; dilo al entregar.
+11. **Clip limpio siempre.** El mp4 de la toma va sin texto ni sonido en `cine-public/tresd/`; la tipografía, la voz y el cierre van encima.
+
+## Variante: solo texto
+
+Le gustan igual, de 15 a 17 s y sin voz, con sonido en cada golpe (`D2Letras.tsx`: renglón que sale de una ranura, cifra de rodillos). Una sola
+idea visual por pieza: la cuenta que se arma (5 min × 20 × 24 = 40 h), el nombre de archivo que crece hasta tapar la pantalla, «urgente»
+repetido que esconde «lo importante». Negro, Inter, blanco y gris. Arranca con la primera frase ya puesta en el cuadro 0.
 
 ## Cómo trabajar
 

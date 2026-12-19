@@ -1,0 +1,23 @@
+// Títulos vivos: cada renglón entra con un gesto (la palabra hace lo que dice), respira mientras está y sale distinto del anterior. Lo usan las piezas 2D-3D y las de solo texto.
+import React from 'react';
+import {interpolate} from 'remotion';
+import {ENT, SAL, ap, clamp, letra} from './D2Base';
+/** sube · golpe (cae grande) · lado (barrido) · voltea (tablero de aeropuerto) · cae (letra por letra, rebota) · maquina (se teclea) · abre (se estira y se junta) · tiembla · onda (sigue flotando) · tacha (se tacha sola) */
+export type Gesto = 'sube' | 'golpe' | 'lado' | 'voltea' | 'cae' | 'maquina' | 'abre' | 'tiembla' | 'onda' | 'tacha';
+export type Ren = [string, number, Gesto?, number?];
+const CICLO: Gesto[] = ['lado', 'voltea', 'sube', 'cae'];
+const az = (i: number) => { const x = Math.sin(i * 127.1 + 3.7) * 43758.5; return x - Math.floor(x); };
+/** Renglón vivo. `*palabra` va en violeta; `sal` cambia la salida: 0 arriba, 1 al lado, 2 se encoge, 3 se deshace. */
+export const Vivo: React.FC<{s: number; a: number; b: number; y: number; t: number; g?: Gesto; color?: string; acento?: string; sal?: number; tenue?: string; children: string}> = ({s, a, b, y, t, g = 'sube', color = '#1d1d1f', acento = '#4a35cf', sal = 0, tenue, children}) => {
+  if (s < a || s > b + 0.02) return null; const o = interpolate(s, [b - 0.2, b], [0, 1], {...clamp, easing: ENT}), q = s - a, L = children.replace(/\*/g, '').length;
+  const gol = g === 'golpe' ? ap(s, a, 0.5) : 1, sh = 0, ab = g === 'abre' ? ap(s, a, 0.9) : 1;
+  const fuera = [`translateY(${-o * 90}px)`, `translateX(${-o * 620}px) skewX(${o * 16}deg)`, `scale(${1 - o * 0.45})`, ''][sal % 4]; let k = -1;
+  return <div style={{position: 'absolute', left: 0, right: 0, top: y, textAlign: 'center', perspective: 900, opacity: 1 - o ** 1.4, transform: `${fuera} translate(${sh}px,${g === 'golpe' ? -Math.abs(sh) * 0.4 : 0}px) scale(${(g === 'golpe' ? 1 + (1 - gol) * 0.34 : 1) * (1 + Math.min(1, q / 3) * 0.025)})`, ...letra(t), letterSpacing: `${-0.055 + (1 - ab) * 0.3}em`}}>
+    {children.split(' ').map((w, j) => { const vio = w.startsWith('*'), base = tenue && children.includes('*') ? tenue : color; if (j) k++; return <React.Fragment key={j}>{j ? ' ' : ''}<span style={{display: 'inline-block', whiteSpace: 'pre', color: vio ? acento : base}}>{w.replace('*', '').split('').map((c, i) => { k++; const n = k, paso = {lado: 0.016, voltea: 0.024, cae: 0.026, maquina: 0.042, onda: 0.026}[g as string] ?? 0.018, u = a + n * paso, e = g === 'golpe' ? 1 : g === 'maquina' ? (s >= u ? 1 : 0) : ap(s, u, g === 'cae' ? 0.7 : 0.5), m = 1 - e, r = az(n + L);
+        const tr = {lado: `translateX(${m * 1.3}em) skewX(${-m * 12}deg)`, voltea: `translateY(${m * 0.22}em) rotateX(${m * -100}deg)`, cae: `translateY(${m * 1.15}em) rotate(${m * 7}deg)`, onda: `translateY(${m * 0.6 + Math.sin(s * 3 - n * 0.45) * 0.018}em)`, abre: '', golpe: '', maquina: '', tiembla: `translateY(${m * 0.4}em) `}[g as string] ?? `translateY(${m * 0.55}em)`;
+        const des = sal % 4 === 3 ? ` translate(${o * (az(n + 9) - 0.5) * 60}px,${o * (az(n + 40) * 70 - 20)}px) rotate(${o * (r - 0.5) * 20}deg)` : ''; return <span key={i} style={{display: 'inline-block', whiteSpace: 'pre', paddingBottom: '0.12em', transformOrigin: g === 'voltea' ? '50% 90%' : undefined, transform: tr + des, opacity: g === 'golpe' ? Math.min(1, q * 14) : g === 'abre' ? ab : Math.min(1, e * 1.7), filter: m > 0.04 && g !== 'cae' && g !== 'maquina' ? `blur(${m * (g === 'lado' ? 9 : 6)}px)` : undefined}}>{c}</span>; })}</span></React.Fragment>; })}
+    {g === 'maquina' && q < L * 0.042 + 0.5 && Math.floor(s * 5) % 2 === 0 && <span style={{display: 'inline-block', width: '0.06em', height: '0.82em', background: acento, marginLeft: '0.06em', verticalAlign: '-0.08em', position: 'absolute'}} />}
+    {g === 'tacha' && <div style={{position: 'absolute', left: '50%', top: '0.56em', height: '0.085em', borderRadius: 99, width: `${L * 0.5}em`, background: acento, transform: `translateX(-50%) rotate(-2deg) scaleX(${ap(s, a + 0.5, 0.3)})`, transformOrigin: '0 50%'}} />}
+  </div>; };
+/** Bloque de renglones que sale junto en `b`; sin gesto, va alternando. El cuarto dato agranda o achica ese renglón. */
+export const Vivos: React.FC<{s: number; b: number; y: number; t: number; r: Ren[]; n?: number; color?: string; acento?: string; tenue?: string}> = ({s, b, y, t, r, n = 0, color, acento, tenue}) => { let yy = y; return <>{r.map(([x, a, g, z = 1], i) => { const top = yy; yy += t * z * 1.14; return <Vivo key={i} s={s} a={a} b={b} y={top} t={t * z} g={g ?? CICLO[(n + i) % 4]} sal={n} color={color} acento={acento} tenue={tenue}>{x}</Vivo>; })}</>; };

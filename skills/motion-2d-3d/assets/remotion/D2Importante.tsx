@@ -1,0 +1,11 @@
+// «Lo importante» (15 s, solo texto): «urgente» llena la pantalla en renglones que corren; en medio, chiquito, lo importante. La cámara entra a esa palabra.
+import React from 'react';
+import {AbsoluteFill} from 'remotion';
+import {Cierre, E, ENT, Lienzo, ap, letra, tiempo} from './D2Base';
+import {Filo, Fondo, LATON, MARFIL, PLOMO, Ranura} from './D2Letras';
+export const Importante: React.FC = () => { const s = tiempo(), z = ap(s, 4.5, 1.25, E), abre = ap(s, 2.3, 0.6, E), ren = 11; return <Lienzo s={s} dur={17}><Fondo s={s} />
+  {s < 6.0 && <AbsoluteFill style={{transform: `scale(${1 + z * 2.2})`, opacity: 1 - ap(s, 5.0, 0.6)}}>{Array.from({length: ren}).map((_, i) => { const k = i - 5, t0 = k === 0 ? -0.4 : 0.45 + Math.abs(k) * 0.14 + (k < 0 ? 0.05 : 0), e = ap(s, t0, 0.5), dir = i % 2 ? 1 : -1, corre = dir * (60 * Math.max(0, s - t0) + 45 * Math.max(0, s - t0) ** 2), y = 960 + k * 176 + (k > 0 ? 1 : k < 0 ? -1 : 0) * abre * 62 - 100; return <div key={i} style={{position: 'absolute', left: 540, top: y, ...letra(180), color: k === 0 ? MARFIL : `rgba(255,255,255,${0.5 - Math.abs(k) * 0.055})`, opacity: e * (k === 0 ? 1 - abre : 1), transform: `translateX(-50%) translateX(${corre + (1 - e) * dir * -700}px)`, whiteSpace: 'pre'}}>{k === 0 ? 'urgente' : 'urgente  urgente  urgente  urgente  urgente  urgente'}</div>; })}</AbsoluteFill>}
+  {s > 2.45 && s < 7.6 && <div style={{position: 'absolute', left: 0, right: 0, top: 960, textAlign: 'center', transform: `translateY(-50%) scale(${1 + z * 1.85})`, ...letra(58), paddingBottom: 0, color: LATON, opacity: ap(s, 2.5, 0.5) * (1 - ap(s, 7.0, 0.35, ENT)), whiteSpace: 'pre'}}>lo importante</div>}
+  <Ranura s={s} a={5.5} b={7.0} y={1090} t={80} c={PLOMO}>llevaba aquí todo el tiempo.</Ranura>
+  <Ranura s={s} a={7.5} b={9.7} y={700} t={130} c={PLOMO}>De lo urgente</Ranura><Ranura s={s} a={7.85} b={9.75} y={850} t={125} c={PLOMO}>nos encargamos</Ranura><Ranura s={s} a={8.15} b={9.8} y={990} t={210} cur>nosotros.</Ranura>
+  <Ranura s={s} a={10.15} b={12.6} y={640} t={118} c={PLOMO}>De lo importante,</Ranura><Ranura s={s} a={10.7} b={12.65} y={740} t={620} cur>tú.</Ranura><Filo s={s} a={11.2} b={12.6} y={1440} w={360} /><Cierre s={s} t={13.0} /></Lienzo>; };
