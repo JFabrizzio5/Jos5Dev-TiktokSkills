@@ -33,3 +33,12 @@ herramientas/terminar3d.sh <id> <nombre-archivo>                 # monta, transc
 Copia en `anuncios/vista/cometax-<nombre>.mp4`, página de borradores (`subir-borradores.sh`), respaldo en el VPS y **un mensaje por cada
 video terminado**, con el archivo. Di qué no se ha visto en movimiento ni escuchado. Para Higgsfield: clip limpio, primer y último cuadro y una
 línea de qué pasa. No generes ahí sin que lo pida, y cotiza antes.
+
+## Voz: nunca separar dentro de una palabra
+
+- La voz va **como salió**, y la imagen se ajusta a ella (`tiempos.py` sobre las partes tal cual). Es el flujo por defecto.
+- `encajar-voz.py` (mover oraciones para no volver a hacer la imagen) solo corta en silencios de 0.15 s o más. Un hueco menor es la t, la p o la c de una
+  palabra: cortar ahí la parte («da— to»).
+- Antes de entregar, compara los silencios de la voz original con los de la mezcla: no debe aparecer ninguno nuevo.
+- `t.p(i, 'y')` empata por el **principio** de la palabra: «y» también encuentra «ya», y «un» encuentra «una». Usa una palabra más larga o el número de vez.
+

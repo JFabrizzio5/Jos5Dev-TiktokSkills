@@ -36,6 +36,10 @@ al dueño de toda la vida. Escribe «Cometax» en el texto de la voz para que lo
 | nocontrates | una figura rara que no cabe en tres programas y cae en un hueco a su medida | quien duda de lo hecho a la medida | «No nos contrates. Si con un paquete te alcanza.» |
 | mismodato | un pedido copiado cuatro veces; un golpe imprime las cuatro hojas | operaciones y administración | «Lo escribes una vez.» |
 | comprador | tres cosas que te piden al comprar tu empresa se vuelven edificio | dueño ambicioso | «No tienes una empresa. Tienes un trabajo muy caro.» |
+| legado | un cursor que se queda quieto se vuelve la columna que sostiene todo; se levantan otras sin quitarla | quien depende de alguien que ya no está | «No borramos lo que construyó.» |
+| botones | cien teclas, noventa y tres se hunden y quedan siete en forma de palomita | quien paga un sistema enorme | «Tu sistema tiene cien botones. Usas siete.» |
+| botella | esferas atoradas en el cuello de una botella que se abre | dueño que quiere más clientes | «No necesitas más clientes.» |
+| retrovisor | el marco del espejo crece hasta ser el parabrisas y los números llegan de frente | quien ve sus números tarde | «Ves la curva, antes de llegar.» |
 
 Ideas libres: tablero de vuelos, cocina de restaurante, orquesta, invernadero, caja de herramientas, faro, puerto
 de contenedores, máquina expendedora, cancha.
