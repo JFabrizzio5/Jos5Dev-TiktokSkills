@@ -82,6 +82,10 @@ Las dos reglas se cumplen juntas: ritmo alto **y** ninguna frase rota.
 - **Primero animaciones 2D hechas en código** (`Animaciones.tsx`, `anim-nuevas/`), antes que b-roll de relleno. Explican lo que dice y no gastan créditos.
 - **Nunca** destellos o tintes a pantalla completa (se ven como error) ni logos en el teaser.
 
+**Anuncios pagados de CometaX: estilo «cine», no el de TikTok (17-dic).** Le parecieron saturados y genéricos con los
+subtítulos amarillos y las píldoras. Van con subtítulo blanco por frase, 24 cuadros, cámara lenta, color sobrio, cortes limpios
+y sus productos reales en 3D (`Jos5dev-Presentacion/video/src/cine/`, sección «Anuncios cine» del README).
+
 ## 4. Efectos: que digan lo que él dice
 
 - **Paso fijo antes de renderizar:** `revisar-efectos.py <pieza>`. Luego un agente revisor **distinto** al que propuso los efectos abre la hoja y marca cada efecto como queda, cambia o quita:
