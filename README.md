@@ -24,6 +24,7 @@ guion-y-grabacion ─► edicion-tiktok ─► publicar-redes ─► metricas-ti
 | [`metricas-tiktok`](skills/metricas-tiktok/SKILL.md) | Qué métricas importan, cómo separar lo orgánico de lo pagado, cómo sacar los datos de TikTok Studio y qué decidir con ellos. | «¿cómo van mis videos?», «¿vale la pena promocionarlo?» |
 | [`readme-github-animado`](skills/readme-github-animado/SKILL.md) | READMEs de GitHub con animaciones que sí corren ahí: portada, tecnologías de 2D a 3D, productos en laptop 3D, edificio de servicios, sistema isométrico, carrusel de insignias y videos en miniatura. Todo sale de un JSON. | «que se vea cabrón mi GitHub», «ponle animaciones al README», «un banner para el repo» |
 | [`foto-perfil-cine`](skills/foto-perfil-cine/SKILL.md) | Convierte una foto real en retrato con luz de cine: la IA cambia la luz, y el detalle de la cara regresa de la foto original. Ropa más negra y recorte listo para portadas. | «mejora mi foto», «ponme con mejor luz», «la playera más negra» |
+| [`fondos-zoom-marca`](skills/fondos-zoom-marca/SKILL.md) | Fondos de videollamada con la marca: foto con firma, muro con el logo en relieve y uno animado con un cometa. | «fondos para Zoom», «algo de la marca para mis llamadas» |
 
 ## Instalación
 
