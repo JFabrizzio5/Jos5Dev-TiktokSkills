@@ -1,0 +1,144 @@
+/* Todo el color y la letra salen de estos tokens: para cambiar de marca, basta con este bloque.
+   (Ejemplos reales en references/marcas.md: rankit.pro y cometax.click.) */
+:root {
+  --fondo: #060608;
+  --tinta: #f4f4f6;
+  --gris: rgba(244, 244, 246, 0.62);
+  --linea: rgba(255, 255, 255, 0.1);
+  --acento: #7c3aed;
+  --acento-2: #d946ef;
+  --suave: #c4b5fd;
+  --titulo: 'Archivo', system-ui, sans-serif;
+  --texto: 'Space Grotesk', system-ui, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --pad: clamp(16px, 4vw, 48px);
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--fondo); }
+body { margin: 0; background: var(--fondo); color: var(--tinta); font-family: var(--texto); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+h1, h2 { font-family: var(--titulo); font-weight: 900; font-style: italic; text-transform: uppercase; letter-spacing: -0.03em; line-height: 0.92; margin: 0; }
+h2 { font-size: clamp(30px, 5vw, 64px); }
+p { line-height: 1.6; }
+.kicker { font-family: var(--mono); font-size: 12px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--suave); margin: 0 0 12px; }
+
+/* ── Nav: sólida (sin backdrop-filter en LITE) ── */
+.nav { position: fixed; z-index: 50; top: 14px; left: 50%; translate: -50% 0; width: min(1100px, calc(100% - 2 * var(--pad))); display: flex; justify-content: space-between; align-items: center; padding: 8px 8px 8px 20px; border-radius: 999px; background: rgba(12, 12, 16, 0.6); border: 1px solid var(--linea); backdrop-filter: blur(14px); }
+.lite .nav { backdrop-filter: none; background: rgba(12, 12, 16, 0.95); }
+.marca { font-family: var(--titulo); font-weight: 900; font-style: italic; color: var(--tinta); text-decoration: none; letter-spacing: 0.04em; }
+.boton { display: inline-block; padding: 14px 22px; border-radius: 999px; background: var(--tinta); color: #0b0b0f; font-weight: 600; text-decoration: none; }
+.boton.chico { padding: 9px 16px; font-size: 14px; }
+.boton.fantasma { background: transparent; color: var(--tinta); border: 1px solid rgba(255, 255, 255, 0.3); }
+
+/* ── Escena fija: la sección mide --alto y su .fijo se queda pegado una pantalla ── */
+.escena { position: relative; height: var(--alto, 400vh); }
+.fijo { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.escena canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.velo { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at center, transparent 40%, rgba(0, 0, 0, 0.55)), linear-gradient(180deg, rgba(6, 6, 8, 0.5), transparent 30%, transparent 65%, rgba(6, 6, 8, 0.85)); }
+.velo.suave { background: linear-gradient(90deg, rgba(6, 6, 8, 0.85) 0%, rgba(6, 6, 8, 0.35) 45%, transparent 70%); }
+/* Barra de progreso: scaleX, nunca width. */
+.progreso { position: absolute; z-index: 5; left: 50%; bottom: 24px; width: 220px; margin-left: -110px; height: 2px; background: rgba(255, 255, 255, 0.12); overflow: hidden; border-radius: 2px; }
+.progreso i { position: absolute; inset: 0; background: linear-gradient(90deg, var(--acento), var(--acento-2)); transform-origin: left; transform: scaleX(0); }
+.pista { position: absolute; z-index: 5; left: 0; right: 0; bottom: 38px; text-align: center; margin: 0; font-family: var(--mono); font-size: 10px; letter-spacing: 0.25em; text-transform: uppercase; color: rgba(255, 255, 255, 0.5); }
+
+/* Hero */
+.titulo-partido { position: absolute; inset: 0; display: flex; justify-content: center; align-items: center; gap: 0.3em; font-size: clamp(40px, 8vw, 128px); pointer-events: none; z-index: 3; }
+.titulo-partido span { display: block; will-change: transform; }
+.capitulo { position: absolute; z-index: 4; left: var(--pad); bottom: 18vh; max-width: min(620px, calc(100% - 2 * var(--pad))); opacity: 0; pointer-events: none; }
+.capitulo.on { pointer-events: auto; }
+.capitulo.final { left: 0; right: 0; max-width: none; bottom: auto; top: 50%; margin-top: -60px; text-align: center; }
+.capitulo.final h2 { font-size: clamp(48px, 11vw, 160px); }
+.botones { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 22px; }
+
+/* Viaje */
+.pasos { position: absolute; z-index: 4; left: var(--pad); top: 50%; translate: 0 -50%; width: min(440px, calc(100% - 2 * var(--pad))); display: grid; }
+.pasos .kicker { grid-row: 1; }
+.paso { grid-area: 2 / 1; opacity: 0; translate: 0 14px; transition: opacity 0.15s, translate 0.3s; pointer-events: none; }
+.paso.on { opacity: 1; translate: 0 0; transition: opacity 0.3s 0.12s, translate 0.45s 0.12s; pointer-events: auto; }
+.paso p { color: var(--gris); }
+
+/* Vitrina: laptop y celular en CSS 3D */
+.vitrina-texto { position: absolute; z-index: 6; left: var(--pad); top: 50%; translate: 0 -50%; width: min(400px, 32vw); }
+.pestanas { display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--linea); }
+.pestanas button { border: 0; background: none; color: var(--gris); font: 600 13px var(--texto); padding: 8px 14px; border-radius: 999px; cursor: pointer; }
+.pestanas button.on { background: var(--tinta); color: #0b0b0f; }
+.textos { position: relative; }
+.textos > div { transition: opacity 0.45s, translate 0.45s; }
+.textos > .off { position: absolute; inset: 0 0 auto; opacity: 0; translate: 0 14px; pointer-events: none; }
+.textos p { color: var(--gris); }
+.escenario { position: absolute; z-index: 3; left: 33%; right: 0; top: 7%; bottom: 7%; }
+.escala { position: absolute; left: 50%; top: 50%; width: 0; height: 0; }
+.mundo { position: absolute; width: 0; height: 0; perspective: 2600px; transform-style: preserve-3d; }
+.rig { position: absolute; width: 0; height: 0; transform-style: preserve-3d; }
+.laptop { position: absolute; left: -592px; top: 0; width: 1184px; height: 0; transform-style: preserve-3d; }
+.tapa { position: absolute; left: 50px; top: -706px; width: 1084px; height: 706px; transform-origin: 50% 100%; transform-style: preserve-3d; }
+.tapa-frente, .tapa-atras { position: absolute; inset: 0; border-radius: 30px; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.tapa-frente { background: #08080b; border: 2px solid #2e2e36; box-shadow: 0 0 140px -20px color-mix(in srgb, var(--acento) 50%, transparent); }
+.tapa-atras { background: linear-gradient(160deg, #3c3c44, #141418); transform: translateZ(-14px) rotateY(180deg); display: grid; place-items: center; font: 900 italic 56px var(--titulo); color: rgba(255, 255, 255, 0.18); }
+.pantalla-marco { position: absolute; inset: 22px; border-radius: 10px; overflow: hidden; background: #000; }
+.barra-nav { position: absolute; z-index: 3; inset: 0 0 auto; height: 34px; display: flex; align-items: center; gap: 7px; padding: 0 14px; background: #131317; }
+.barra-nav i { width: 10px; height: 10px; border-radius: 50%; background: #3a3a44; }
+.url { flex: 1; margin: 0 80px 0 50px; text-align: center; font: 11px var(--mono); color: rgba(255, 255, 255, 0.55); background: rgba(255, 255, 255, 0.06); border-radius: 6px; line-height: 20px; }
+.pantalla { position: absolute; inset: 34px 0 0; overflow: hidden; background: #000; }
+.capa { opacity: 0; }
+.captura { display: block; width: 100%; height: auto; will-change: transform; }
+.base { position: absolute; left: 0; top: 0; width: 1184px; height: 720px; transform-origin: 50% 0; transform: rotateX(90deg); border-radius: 12px 12px 42px 42px; background: linear-gradient(180deg, #2f2f37, #1d1d23); border: 1px solid #3a3a44; }
+.teclado { position: absolute; left: 118px; right: 118px; top: 64px; height: 420px; border-radius: 14px; background: repeating-linear-gradient(90deg, #1e1e24 0 58px, #121216 58px 70px); }
+.touchpad { position: absolute; left: 50%; width: 500px; margin-left: -250px; bottom: 40px; height: 170px; border-radius: 16px; background: rgba(255, 255, 255, 0.04); }
+.cel { position: absolute; left: 0; top: 0; width: 300px; height: 622px; margin: -311px 0 0 -150px; transform-style: preserve-3d; opacity: 0; }
+/* Capas apiladas = el canto del celular al girar (en LITE, solo una). */
+.canto { position: absolute; inset: 0; border-radius: 50px; background: #2b2b33; }
+.canto:nth-child(1) { transform: translateZ(-3px); } .canto:nth-child(2) { transform: translateZ(-6px); }
+.canto:nth-child(3) { transform: translateZ(-9px); } .canto:nth-child(4) { transform: translateZ(-12px); }
+.lite .canto:nth-child(n + 2) { display: none; }
+.cel-frente, .cel-atras { position: absolute; inset: 0; border-radius: 50px; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.cel-frente { background: #050507; border: 2px solid #3d3d47; }
+.cel-atras { background: linear-gradient(150deg, #43434d, #1b1b21 60%); transform: translateZ(-14px) rotateY(180deg); display: grid; place-items: center; font: 900 italic 28px var(--titulo); color: rgba(255, 255, 255, 0.2); }
+.cel-marco { position: absolute; inset: 11px; border-radius: 40px; overflow: hidden; background: #000; }
+.cel-pantalla { position: absolute; inset: 40px 0 0; overflow: hidden; }
+
+/* Plano */
+.plano { display: grid; place-items: center; align-content: center; gap: 24px; background: radial-gradient(60% 60% at 50% 50%, color-mix(in srgb, var(--acento) 18%, transparent), transparent 70%); }
+.plano svg { width: min(640px, 88vw); height: auto; }
+.trazo { fill: none; stroke: var(--suave); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.relleno { fill: color-mix(in srgb, var(--acento) 35%, transparent); opacity: 0; }
+
+/* Secciones normales */
+.seccion { padding: clamp(80px, 14vh, 160px) var(--pad); max-width: 1100px; margin: 0 auto; }
+.cifras { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; text-align: center; }
+.cifras strong { display: block; font: 900 italic clamp(40px, 7vw, 96px) var(--titulo); }
+.cifras span { color: var(--gris); }
+.cierre { text-align: center; display: grid; gap: 18px; justify-items: center; }
+.cierre video { width: min(720px, 100%); aspect-ratio: 16 / 9; border-radius: 20px; background: #111; object-fit: cover; }
+
+/* Odómetro: cada dígito es una columna 0–9 que rueda */
+.digito { display: inline-block; height: 1em; line-height: 1; overflow: hidden; vertical-align: top; }
+.columna { display: flex; flex-direction: column; transition: transform 1.4s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.columna span { height: 1em; }
+
+/* Aparecer al entrar: solo con JS y sin LITE (html.anima); si no, todo visible. */
+.anima .aparece { opacity: 0; translate: 0 28px; transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), translate 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+.anima .aparece.visto { opacity: 1; translate: 0 0; }
+
+/* ── Celular ── */
+@media (max-width: 767px) {
+  .escena { height: calc(var(--alto, 400vh) * 0.9); }
+  .titulo-partido { flex-direction: column; gap: 0; }
+  .capitulo { bottom: 14vh; }
+  .vitrina-texto { top: 84px; translate: none; width: auto; right: var(--pad); }
+  .textos p { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .escenario { left: 0; top: 46%; bottom: 6%; }
+  .cifras { grid-template-columns: 1fr; }
+}
+
+/* ── Movimiento reducido: sin sticky; cada escena queda en un cuadro representativo y sus textos en lista ── */
+.reducido .escena { height: auto; }
+.reducido .fijo { position: relative; height: 100svh; }
+.reducido .capitulo, .reducido .paso { position: static; opacity: 1 !important; translate: none !important; pointer-events: auto; }
+.reducido #hero .capitulo { display: none; }
+.reducido #hero .capitulo.final { display: block; position: absolute; }
+.reducido .pasos { position: relative; translate: none; top: auto; padding: 100px 0 0; gap: 22px; }
+.reducido .paso { grid-area: auto; }
+.reducido #viaje .fijo { height: auto; min-height: 100svh; padding-bottom: 60px; }
+.reducido .pista, .reducido .progreso, .reducido .titulo-partido { display: none; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }

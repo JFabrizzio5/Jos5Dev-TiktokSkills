@@ -1,6 +1,6 @@
 ---
 name: anuncios-cometax
-description: Escribe y produce anuncios cortos verticales (30–60 s) de CometaX y @jos5dev con psicología de retención - gancho, historia de un solo hilo, narrador con voz de ElevenLabs, clips reales hablando, escenas planas en 2D, motion graphics y cierre con logo. Úsala SIEMPRE que pida un anuncio, comercial, "Story Prompt", spot, video para vender o para pautar, guiones persuasivos con ganchos alternativos, "otro como el del contrato que vencía hoy", una motion graphic de CometaX, meter voz en off o clips reales a un anuncio, o poner un cartel de la marca en el fondo de una toma, aunque no diga "skill". Para videos orgánicos hablados a cámara usa guion-y-grabacion y edicion-tiktok.
+description: Escribe y produce anuncios cortos verticales (30–60 s) de CometaX y @jos5dev con psicología de retención - gancho, historia de un solo hilo, narrador con voz de ElevenLabs, clips reales hablando, escenas planas en 2D, motion graphics y cierre con logo. Úsala SIEMPRE que pida un anuncio, comercial, "Story Prompt", spot, video para vender o para pautar, guiones persuasivos con ganchos alternativos, "otro como el del contrato que vencía hoy", meter voz en off o clips reales a un anuncio, o poner un cartel de la marca en el fondo de una toma, aunque no diga "skill". Para motion graphics solas usa motion-2d; para videos orgánicos hablados a cámara usa guion-y-grabacion y edicion-tiktok.
 ---
 
 # Anuncios cortos de CometaX y @jos5dev

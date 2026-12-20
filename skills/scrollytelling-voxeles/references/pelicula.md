@@ -19,7 +19,29 @@ requestAnimationFrame ─▶ motor.dibujar() ─▶ Pelicula.actualizar(T, tiemp
 - **Cámara lenta = más scroll.** `TRAMOS` reparte el scroll: cada tramo `{ hasta, peso }` lleva `T` del
   tramo anterior hasta `hasta` con `peso` altos de pantalla (× `SCROLL` en `main.ts`). La persecución
   de la flecha pesa 2.8 y por eso se siente lenta: el tiempo de la película no cambia, el dedo recorre más.
+  **Cuánto subir:** ×1.5 el peso por cada "más lento" que pida (2.8 → 4.2 → 6.3). Arriba de ~800 px de scroll
+  por segundo de película se siente apurado; abajo de ~200, que no avanza. Míralo con `__tramos()` (abajo).
+  **El peso solo cambia la web:** las capturas (`__irT`) y el video (`dur` del plan) saltan directo a `T` y no
+  lo reflejan. La cámara lenta del video se pide aparte, con más `dur` en ese tramo.
 - `CAPITULOS`: subtítulos `{ desde, hasta, titulo, texto }`, se prende el que contiene `T`.
+
+### Qué capítulo es qué tramo (plantilla)
+
+`CAPITULOS` y `TRAMOS` son listas separadas: relaciónalas por `T`. En la plantilla:
+
+| Capítulo (`CAPITULOS`) | T | Tramo(s) de `TRAMOS` | Peso |
+|---|---|---|---|
+| Amanece en la aldea | 0.35–2.8 | hasta 3.0 | 1.0 |
+| Steve siembra | 3.3–7.4 | hasta 7.6 | 1.5 |
+| Unos días después | 7.9–10.9 | hasta 11.0 | 1.2 |
+| Algo sale del bosque | 11.3–13.8 | hasta 13.9 | 1.2 |
+| Alex tensa el arco | 14.0–16.2 | hasta 16.3 | 1.3 |
+| Un solo disparo ("el disparo", "la flecha") | 17.6–19.7 | hasta `K.pasa + 0.1` (pasa junto a la cámara) y hasta `K.impacto` (persecución) | 1.4 y 2.8 |
+| Ni alcanzó a explotar | 21.3–23.1 | hasta 23.2 | 1.6 |
+| Otra mañana tranquila | 24.6–30 | hasta `K.fin` | 1.8 |
+
+Si te piden "el momento de la flecha" en video, este plan da ~8 s verticales:
+`[{"desde":15.0,"hasta":16.4,"dur":1.4},{"desde":16.4,"hasta":17.4,"dur":1.6},{"desde":17.4,"hasta":20.0,"dur":4,"curva":"suave"},{"desde":20.0,"hasta":20.8,"dur":1}]`.
 
 ## Cómo armar una historia nueva
 
@@ -98,4 +120,6 @@ se pueden fusionar las cajas que no se mueven entre sí.
 - `__irT(T)` salta al segundo `T` (pone el scroll en su lugar y dibuja ya).
 - `__motor.info()` da llamadas, triángulos, texturas y dpr del último cuadro.
 - `__K` son los momentos clave.
+- `__tramos()` da, por tramo, el peso, los px de scroll y los px por segundo de película: la única forma de
+  comprobar un cambio de "cámara lenta" en la web.
 - Capturas: `scripts/capturar-pelicula.cjs` de la skill (ver SKILL.md).

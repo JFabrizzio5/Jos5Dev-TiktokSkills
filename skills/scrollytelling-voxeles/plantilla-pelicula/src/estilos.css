@@ -56,7 +56,7 @@ html.lenis, html.lenis body { height: auto; }
   transition: opacity 0.5s ease, transform 0.5s ease;
 }
 #pelicula.rodando .hero-centro { opacity: 0; transform: translateY(-16px); pointer-events: none; }
-.kicker { font-family: var(--pixel); font-size: 15px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--acento); margin: 0 0 14px; }
+.kicker { font-family: var(--pixel); font-size: 15px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--acento); margin: 0 0 14px; text-shadow: 0 2px 0 rgba(0, 0, 0, 0.7), 0 0 10px rgba(0, 0, 0, 0.55); }
 h1 {
   font-family: var(--pixel); font-weight: 700; font-size: clamp(44px, 8.5vw, 112px); line-height: 0.95; margin: 0;
   text-shadow: 0 4px 0 color-mix(in srgb, var(--fondo) 55%, transparent);
@@ -104,6 +104,15 @@ h1 {
 .reducido .capitulos-lista h3 { font-family: var(--pixel); margin: 0 0 6px; font-size: 22px; }
 .reducido .capitulos-lista p { margin: 0; color: var(--gris); }
 .reducido .pista, .reducido .subtitulos, .reducido .contador { display: none; }
+
+/* ── Modo video (?video, lo pone grabar-video.cjs): subtítulos grandes, centrados y en la zona segura de
+   TikTok/Reels/Shorts (lejos del 20 % de abajo, donde va la descripción, y de la franja derecha de botones). ── */
+.video .subtitulos {
+  left: 8%; right: 18%; bottom: auto; top: 58%; max-width: none; text-align: center; justify-items: center;
+}
+.video .cap .titulo { font-size: clamp(34px, 8.5vw, 64px); text-shadow: 0 4px 0 rgba(0, 0, 0, 0.55), 0 0 18px rgba(0, 0, 0, 0.45); }
+.video .cap .texto { font-size: clamp(18px, 4.4vw, 30px); text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8); }
+.video .contador, .video .pista { display: none; }
 
 @media (max-width: 767px) {
   :root { --franja: 6vh; }
