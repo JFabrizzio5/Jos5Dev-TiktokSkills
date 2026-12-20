@@ -23,6 +23,7 @@ guion-y-grabacion ─► edicion-tiktok ─► publicar-redes ─► metricas-ti
 | [`scroll-cinematico`](skills/scroll-cinematico/SKILL.md) | Landings que avanzan con el scroll como rankit.pro y cometax.click: película por cuadros, viaje por portales entre fotos, laptop y celular en CSS 3D, SVG que se dibuja, capítulos, contadores y modo ligero. Plantilla sin dependencias (corre con `scripts/demo.sh`) y recetas con GSAP. | «landing con scroll», «como la de cometax», «que la laptop se abra al bajar» |
 | [`metricas-tiktok`](skills/metricas-tiktok/SKILL.md) | Qué métricas importan, cómo separar lo orgánico de lo pagado, cómo sacar los datos de TikTok Studio y qué decidir con ellos. | «¿cómo van mis videos?», «¿vale la pena promocionarlo?» |
 | [`readme-github-animado`](skills/readme-github-animado/SKILL.md) | READMEs de GitHub con animaciones que sí corren ahí: portada, tecnologías de 2D a 3D, productos en laptop 3D, edificio de servicios, sistema isométrico, carrusel de insignias y videos en miniatura. Todo sale de un JSON. | «que se vea cabrón mi GitHub», «ponle animaciones al README», «un banner para el repo» |
+| [`foto-perfil-cine`](skills/foto-perfil-cine/SKILL.md) | Convierte una foto real en retrato con luz de cine: la IA cambia la luz, y el detalle de la cara regresa de la foto original. Ropa más negra y recorte listo para portadas. | «mejora mi foto», «ponme con mejor luz», «la playera más negra» |
 
 ## Instalación
 
