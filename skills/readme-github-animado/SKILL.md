@@ -19,6 +19,7 @@ a correr un script.
 | Script | Qué hace | Entrada |
 |---|---|---|
 | `portada.py` | Palabras gigantes que suben por detrás de la persona, con un cometa en cada cambio | foto recortada y fondo |
+| `gancho.py` | La persona viendo una frase grande y preguntas que cambian, con «?» en volumen | foto recortada viendo a la izquierda |
 | `dos_a_tres.py` | 15 logos planos que giran a isométrico y se levantan en tres grupos | logos SVG y tres grupos |
 | `producto3d.py` | Web real plana → laptop 3D con la página desplazándose → sale el celular | capturas de página completa |
 | `torre.py` | Edificio que se construye: cada piso es un servicio | de 4 a 6 servicios |
