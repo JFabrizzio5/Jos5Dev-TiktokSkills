@@ -1,7 +1,8 @@
 # Jos5Dev-TiktokSkills
 
 Skills personales de [Claude Code](https://claude.com/claude-code) para crear contenido de @jos5dev: del guion a las
-métricas, pasando por la edición y la publicación.
+métricas, pasando por la edición y la publicación. También hay para la imagen profesional: README de
+GitHub, foto de perfil, LinkedIn y fondos de videollamada.
 
 ```
 guion-y-grabacion ─► edicion-tiktok ─► publicar-redes ─► metricas-tiktok
