@@ -23,6 +23,7 @@ Largo: 60 a 80 palabras, 25 a 30 s de voz más 6 s de cierre. Frases de 3 a 9 pa
 | Dos horas menos | la manecilla | esas horas ya las perdías | empleados × 2 |
 | La vendiste dos veces | un triciclo | los dos tienen razón | vende uno en mostrador: ¿tu página lo sabe? |
 | Jalas la cuerda y sale un Excel | la cuerda | lo escogiste por barato | pide tu código y tu base |
+| Tu idea en una servilleta (sin voz) | una servilleta | del dibujo al despegue de verdad | escríbela en una sola frase |
 | Cinco empleados y todos eres tú | la cortina | el que ya no puede eres tú | apaga el celular dos horas |
 
 ## Hipótesis revisadas (dic-2026)
@@ -38,6 +39,9 @@ Antes de escribir, separa lo que tiene fuente de lo que suena bien. Si no se sos
 | «n8n y Hostinger no sirven» | **No.** Sirven y crecen con trabajo; sus planes tienen límite de ejecuciones a la vez | «Muy bueno para empezar. Hasta que vendes» |
 | «Muy barato contra un senior» | **A medias.** Depende del plan y del sueldo con que se compare | «Por lo que cuesta una sola persona, un equipo» |
 | «Hay empresas de una sola persona gracias a la IA» | **A medias.** Entre las startups registradas en Carta, las de un solo fundador pasaron de 23.7 % en 2019 a 36.3 % en el primer semestre de 2025 ([Carta](https://carta.com/data/solo-founders-report)). Un solo fundador no es un solo empleado, y el dato no dice que sea por la IA | «No necesitas más gente para lo que se repite. Y muchas veces ni IA ocupas» |
+
+**Compara lo que promete el anuncio con las condiciones del servicio.** Nos pasó: dos guiones hablaban de capacitación y los planes la excluyen. Primero existe el servicio, luego el comercial. Lo mismo con precios («desde») y con
+horarios (nunca «siempre te contestamos» si el soporte tiene horario).
 
 ## Qué copiar de los anuncios grandes
 

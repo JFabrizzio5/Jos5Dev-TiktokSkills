@@ -51,7 +51,8 @@ El objeto nace plano, gana volumen y, en **la palabra fuerte**, se vuelve de ver
 1. Saca el cuadro exacto del 3D donde va el corte.
 2. Pide a ChatGPT la versión real: «turn this 3D render into a real photograph; same composition, same position and size of the object, same colors».
 3. Anima esa foto. Corta **en la palabra** («multa», «rápido», «directo hacia allá») con un destello corto, un empujón de cámara y un golpe grave.
-4. Uno a tres segundos y sigue la historia. Una sola vez por video: si se repite, deja de sorprender.
+4. Puede empezar antes: un dibujo a lápiz que calca la silueta del cuadro plano. Al alinear los trazos, la servilleta se vuelve color sin que se note el corte.
+5. Uno a tres segundos y sigue la historia. Una sola vez por video: si se repite, deja de sorprender.
 
 Dónde sí: el golpe del dinero, el despegue, el choque que viene, el alivio. Dónde no: en la explicación.
 
