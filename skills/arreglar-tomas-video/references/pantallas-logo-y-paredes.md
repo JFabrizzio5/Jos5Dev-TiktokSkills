@@ -48,8 +48,8 @@ python3 $S/anuncio_en_pared.py toma.json salida.mp4 --prueba 5,14,36 hoja.jpg   
 python3 $S/anuncio_en_pared.py toma.json salida.mp4                              # todo: unos 1,600 cuadros en minuto y medio
 ```
 
-1. **Mide una sola toma.** De 8 a 12 esquinas fijas cerca de la pared (azotea, columna, barda) y las cuatro esquinas del anuncio en su perspectiva; pueden salirse del
-   cuadro. No uses la pared lisa ni a la persona como referencia.
+1. **Sigue solo cosas que estén en la misma pared.** El letrero «no se queda quieto» cuando se siguen también una columna o una jardinera: están más cerca y se mueven distinto. Usa la orilla de la
+   azotea y lo que tenga encima (`azotea.py` es el ejemplo, hecho para una terraza). La pared está lejos, así que basta el giro de la cámara: tres números por cuadro, sin suavizar.
 2. **Otra toma del mismo lugar no se mide:** `{"video": "otra.mp4", "como": "toma.json"}`. La encuentra sola, aunque cambien la luz o el encuadre.
 3. **Qué queda delante se decide por brillo y color,** porque la pared es pareja y lo que la tapa no. Lejos de las plantas solo se respeta algo muy distinto, como una
    mano; si no, las cajitas y manchas de la pared salen flotando sobre el anuncio.
@@ -66,5 +66,13 @@ cae en el momento que importa.
 
 **Encenderlo de noche:** con `mascara: true` sale la silueta aparte. Oscurece la toma, deja a la persona iluminada con su recorte y prende solo el anuncio. Funciona
 muy bien como final: la cámara vuela hacia el letrero y su logo cae justo donde está el del cierre.
+
+**Tres detalles que lo delataban** (22-dic-2026):
+
+- **Un cuadro tarde.** Al juntar la capa del letrero con la toma, sincroniza por **número de cuadro**, no por tiempo. Con uno de diferencia, baila en cada movimiento.
+- **La orilla contra el poste.** El poste va delante: encuentra su orilla en cada cuadro y saca el color de la pared que se le mezcla (`R = F + A·(T − P)`), en vez de recortar con un filo duro.
+- **Más pared de la que mediste.** Si la cámara gira, el anuncio tiene que seguir hasta donde llega la pared; si no, se ve cortado en el aire.
+
+**Prueba de que está quieto:** toma la misma columna de pixeles en todos los cuadros y ponlas una junto a otra. La azotea y la orilla del letrero deben dibujar dos líneas paralelas. Si una tiembla y la otra no, sigue mal.
 
 **Revisa toda la toma,** no solo el cuadro que mediste: varios momentos juntos, 10 cuadros seguidos de cerca y los movimientos rápidos.

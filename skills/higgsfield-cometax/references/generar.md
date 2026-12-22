@@ -4,6 +4,7 @@
 
 | Modelo | Para qué | Costo (22-dic-2026) | Ojo |
 |---|---|---|---|
+| **`kling_4_5_preview` a 1080p** | **La primera opción para animar una imagen:** física, fuego, agua, cosas que truenan y caras que reaccionan | 2.5 por segundo (3 s = 7.5). Borrador a 480p: 1 por segundo | Seis de seis salieron a la primera. Acepta imagen de inicio y de final |
 | `kling_video_edit --mode pro` | Editar una toma real: conserva cara, tiempos y cámara | 2 créditos por segundo (3 s = 6, 6 s = 12) | Tarda unos 3 min por 3 s |
 | `kling3_0 --mode pro` | Animar una imagen, con o sin imagen final | 8.75 por 5 s (`std`: 7.5) | Pon `--sound off` |
 | Seedance 2.5 `omni_reference` | Tomas con cámara compleja a partir de una foto real suya | 35 por 5 s a 720p, 80 a 1080p (oct-2026) | Bocetar a 720p |
@@ -13,6 +14,14 @@
 - `higgsfield generate list` también trae trabajos de otras sesiones suyas: no los cuentes como tuyos.
 - Si un intento falla con 503, revisa esa lista antes de repetir. Los scripts reintentan solo mientras no exista el trabajo, para no pagar dos veces.
 - Una toma que él ya generó se baja con `higgsfield generate get <id> --json` → `result_url`. No la generes otra vez.
+
+### Kling 4.5: lo que se aprendió (22-dic-2026)
+
+- **El logo sí aguanta si ya viene en la imagen de inicio,** estampado con los pliegues y la luz del objeto. En el paracaídas quedó idéntico los 73 cuadros. En algo rígido que se va de cuadro, como el cohete,
+  se pintó después siguiéndolo.
+- **Lo chico y repetido se deshace** (papeles, confeti). Bórralo de la imagen y ponlo en código sobre la toma.
+- Con caras, primero el borrador; con objetos, directo.
+- El pedido y el salto de 3D a real están en la skill `historias-de-cine`.
 
 ## La referencia, en su ChatGPT
 

@@ -11,6 +11,7 @@ correcciones (22-dic-2026). Si algo choca con lo que pida en la conversación, m
 | Cuando vayas a… | Lee |
 |---|---|
 | escoger modelo, cotizar, pedir la referencia o escribir el pedido | [references/generar.md](references/generar.md) |
+| mover una imagen de ellos sin gastar | [references/animar-sin-creditos.md](references/animar-sin-creditos.md) |
 | arreglar logo, luz, ventanas, orillas, números o una pared, **sin créditos** | la skill `arreglar-tomas-video` |
 
 ## 1. Reglas
@@ -19,8 +20,8 @@ correcciones (22-dic-2026). Si algo choca con lo que pida en la conversación, m
    sigas con lo demás: «si no, te vas a gastar todo».
 2. **La imagen de referencia se hace en su ChatGPT**, entrando desde su Chrome y sobre un cuadro real. **Nunca** con un modelo de imagen de Higgsfield. Se la
    enseñas y esperas su sí; solo se anima la que escogió.
-3. **Di cuánto cuesta antes de generar** y respeta su tope. Su sí cubre lo que cotizaste, no las repeticiones. **Tope vigente (22-dic-2026):** solo para el anuncio de la
-   pared, máximo 300 créditos y mejor casi nada. Lo demás, en código.
+3. **Di cuánto cuesta antes de generar** y respeta su tope. Su sí cubre lo que cotizaste, no las repeticiones. **Vigente (22-dic-2026, tarde):** sí a
+   Higgsfield en las tomas de acción que lo valen, con un modelo que sirva, y pocos segundos: una o dos por video. Lo demás, en código.
 4. **Tomas reutilizables y sin hablar:** en la laptop, bajando del carro, manejando. Una toma hablada a cámara sirve para un solo video: no se manda.
 5. **A la persona no se le cambia nada que no pida:** ni cara, ni complexión, ni cadena, ni ropa. «Mejorar su apariencia» es planchar la camisa y peinar, no
    adelgazarlo.
@@ -35,10 +36,11 @@ correcciones (22-dic-2026). Si algo choca con lo que pida en la conversación, m
 |---|---|---|
 | El logo encendido en un objeto, como luz en el piso o en un anuncio de la pared | código (`arreglar-tomas-video`) | 0 |
 | Quitar un filo, un parpadeo, un número raro, un marco que se come | código (`arreglar-tomas-video`) | 0 |
+| Ver un gancho en movimiento antes de pagarlo (se mecen, jalan, cuelgan, caen) | [references/animar-sin-creditos.md](references/animar-sin-creditos.md) | 0 |
 | Interfaces, textos, avisos | siempre en código | 0 |
 | Otra calle por la ventana | una calle generada y puesta por código | 8.75 |
 | Cambiar carro, estudio o ropa sin perder su actuación | `kling_video_edit` pro sobre la toma real | 2 por segundo |
-| Una toma que no existe | `kling3_0` pro desde la referencia aprobada | 8.75 por 5 s |
+| Una toma que no existe, o que algo truene, caiga o despegue | `kling_4_5_preview` a 1080p desde la referencia aprobada | 2.5 por segundo |
 
 Precios vistos el 22-dic-2026: **cotiza siempre**, cambian.
 
