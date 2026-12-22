@@ -1,7 +1,7 @@
 # Plática: los dos hablando de verdad
 
 El formato que más le gusta («La multa») con la vuelta que pidió el 22-dic-2026: papeles volando detrás, tarjeta clara, estudio oscuro y subtítulos al pecho. Sale de una
-plática ya grabada, sin narrador. Primer video: «¿Cuántos clientes ni te encuentran?», 21 segundos.
+plática ya grabada, sin narrador. Van dos: «¿Cuántos clientes ni te encuentran?», 21 segundos, y «¿Qué es lo más difícil de un negocio?», 17 segundos.
 
 ## Escoger las frases
 
@@ -19,7 +19,7 @@ plática ya grabada, sin narrador. Primer video: «¿Cuántos clientes ni te enc
 |---|---|---|
 | **Papeles volando** | Gancho, y cuando el otro contesta | Hojas del tema en 3D («Se renta», facturas, tickets) entre el fondo y su recorte. Dos o tres grandes y borrosas adelante, por las orillas: **nunca frente a la cara ni sobre el título** |
 | **Tarjeta clara** | Presentar al que cuenta | Fondo blanco cálido, su video como foto y una sola palabra grande en letra de libro, cursiva. Las mismas hojas caen alrededor |
-| **Lista que se levanta** | El problema, con color | Tarjetas planas que se inclinan a 3D y cambian con lo que dice (sitio web → tachado → WhatsApp) |
+| **Lista que se levanta** | El problema, con color | Tarjetas planas que se inclinan a 3D y cambian con lo que dice (sitio web → tachado → WhatsApp; o negocio con cinco estrellas → sin lo digital → gris y se cae) |
 | **Los dos, sin nada** | El pase de uno a otro | Un segundo de la toma real: «no sé qué opinas» |
 | **Apagón** | La frase de fondo | Se apagan las luces, él queda iluminado y al final solo prende el letrero de la marca. La cámara vuela hacia él y cae en el cierre |
 
@@ -27,6 +27,7 @@ plática ya grabada, sin narrador. Primer video: «¿Cuántos clientes ni te enc
 - **Letra:** de libro para los títulos (una clase de serif angosta; cursiva la palabra que importa) y normal para los subtítulos, de una a tres palabras, a la altura
   del pecho. Si la palabra ya está grande, no se repite en el subtítulo.
 - **Solo se escribe lo que dicen.** La pregunta del título es la misma del cierre.
+- **Con solo pregunta y respuesta también sale:** uno pregunta en el gancho (la pregunta es el título) y el otro contesta en cinco frases. No hace falta el pase de regreso.
 - El tema decide los objetos: los papeles, las tarjetas y el letrero hablan de lo mismo que ellos.
 
 ## Lo que ya mordió

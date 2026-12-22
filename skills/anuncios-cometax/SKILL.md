@@ -58,6 +58,9 @@ Probó una versión muy colorida (3D tipo plastilina, letras amarillas) y no le 
 - **Fondo oscuro y sobrio, objetos con su color.** WhatsApp en su verde, Excel en el suyo con el #REF! en rojo, el mar azul, el foco cálido, el cartón café, las
   monedas doradas. Las personas, a color. Las letras, blancas. **El violeta es solo para el logo y para lo que resuelve CometaX.**
 - **Primero 2D y luego 3D.** El gancho empieza plano y se levanta a 3D en el primer o segundo segundo (técnica en `motion-2d-3d`).
+- **El color cuenta la idea.** El problema es ruido: cien teclas de seis colores. Al decir «usas siete», todas se apagan y solo quedan siete violetas. Lo mismo al revés:
+  los negocios de colores se van poniendo grises uno por uno con «obsoletos».
+- **Nada de esperar a la segunda frase:** si el gancho dura más de dos segundos, el objeto se levanta a 3D antes del segundo uno. Quieto se siente muerto.
 - **Los tres ganchos ya están en el cuadro 0:** lo que se dice, lo que se lee completo y algo que ya se está moviendo.
 - **Algo cambia cada 3 a 5 segundos, o menos.**
 - **Salen los dos.** El formato que más le gusta es «La multa»: los dos platicando de verdad, con objetos 3D de lo que van diciendo. En los nuevos aparecen los dos,
