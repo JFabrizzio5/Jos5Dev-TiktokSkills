@@ -4,7 +4,7 @@
 
 | Modelo | Para qué | Costo (22-dic-2026) | Ojo |
 |---|---|---|---|
-| **`kling_4_5_preview` a 1080p** | **La primera opción para animar una imagen:** física, fuego, agua, cosas que truenan y caras que reaccionan | 2.5 por segundo (3 s = 7.5). Borrador a 480p: 1 por segundo | Seis de seis salieron a la primera. Acepta imagen de inicio y de final |
+| **`kling_4_5_preview` a 1080p** | **La primera opción para animar una imagen:** física, fuego, agua, cosas que truenan y caras que reaccionan | 2.5 por segundo (3 s = 7.5). Borrador a 480p: 1 por segundo | Ocho de ocho salieron a la primera. Acepta imagen de inicio y de final |
 | `kling_video_edit --mode pro` | Editar una toma real: conserva cara, tiempos y cámara | 2 créditos por segundo (3 s = 6, 6 s = 12) | Tarda unos 3 min por 3 s |
 | `kling3_0 --mode pro` | Animar una imagen, con o sin imagen final | 8.75 por 5 s (`std`: 7.5) | Pon `--sound off` |
 | Seedance 2.5 `omni_reference` | Tomas con cámara compleja a partir de una foto real suya | 35 por 5 s a 720p, 80 a 1080p (oct-2026) | Bocetar a 720p |
