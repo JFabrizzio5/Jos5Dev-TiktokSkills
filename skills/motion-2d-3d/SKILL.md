@@ -6,8 +6,8 @@ description: Videos verticales de CometaX que nacen como motion graphics plano y
 # Motion graphics que pasa de 2D a 3D
 
 El formato que calificó de «excelente» (18-dic-2026): la pieza empieza como ilustración plana, gana luz, lente y volumen frente a ti, y al
-final vuelve a ser plana para cerrar en el logo. **No hay corte entre 2D y 3D: es la misma escena.** Son prototipos; cuando aprueba uno,
-los clips limpios se mandan a Higgsfield como referencia para la versión final.
+final vuelve a ser plana para cerrar en el logo. **No hay corte entre 2D y 3D: es la misma escena.** Los que más gustaron: «La hoja», «La atención
+que viene» y «Despegue»; míralos antes de hacer otro.
 
 | Cuando vayas a… | Lee |
 |---|---|
@@ -21,27 +21,30 @@ los clips limpios se mandan a Higgsfield como referencia para la versión final.
 1. **Un objeto, una metáfora.** Cada video vive en un solo mundo que cuenta la idea sin sonido: reloj (nadie ve la maquinaria), mesa de
    sucursales (todas a la vista), servilleta (de la idea al producto), bóveda (quién tiene tus llaves), cohete (rápido porque todo quedó
    en su lugar). Nunca repitas mundo.
-2. **Toma continua.** Lo plano es la escena 3D vista con telefoto y sin luz. Solo se cose con uniones 2D si cambian de mundo (`D2Despegue`).
+2. **Primero 2D y luego 3D, en una toma continua.** Lo plano es la escena 3D vista con telefoto y sin luz. En el cuadro 0 ya están los tres ganchos (lo que se dice, lo
+   que se lee completo y algo que ya se mueve), y **se levanta a 3D en el primer o segundo segundo**, no a la mitad. Solo se cose con uniones 2D si cambian de mundo
+   (`D2Despegue`).
 3. **Guion, frases y voz nuevos en cada video.** Se molestó cuando se recicló audio. La voz es Alberto (ElevenLabs); si sale con voz guía, avísale.
-4. **Blanco y negro, serio.** Es lo último que decidió (18-dic, noche): negro, blanco y grises, como los primeros conceptos. Nada de dorado ni
-   latón, nada de pasteles, nada de ojitos ni tonos de papelería. En el motor: `sobrio: true` y `sat: 0` en `post`; en el título, `bn` en `<Toma3D>`.
-   El violeta queda solo en el logo del cierre. La primera tanda (barro lila con violeta) también le gustó: úsala si la pide por nombre.
-5. **El contraste hace de color.** Lo importante va blanco sobre negro (o al revés), lo que ya no cuenta baja a gris. Si el objeto y el fondo son
+4. **Fondo oscuro y sobrio, objetos con su color** (22-dic-2026: todo en blanco y negro «se queda sin vida»). Cada cosa lleva el color que tiene en la vida real: chat de
+   WhatsApp verde, hoja de Excel verde con el #REF! en rojo, mar azul, foco cálido, cartón café, monedas doradas. Lo que duele, en rojo o ámbar; **el violeta es solo lo que
+   resuelve CometaX** y el logo. Sigue sin haber pasteles, ojitos, plastilina ni letras de colores: el título va en blanco. En el motor, los colores van en los materiales y en
+   el fondo, con `sat` cerca de 1.1 en `post`; `sat: 0` lo regresa a gris. La primera tanda (barro lila con violeta) también le gustó: úsala si la pide por nombre.
+5. **El color no sustituye al contraste.** Lo importante es lo más claro o lo más vivo del cuadro; lo que ya no cuenta se apaga. Si el objeto y el fondo son
    oscuros, uno de los dos cambia. Nada de título blanco sobre una luna o una hoja clara.
 6. **El título manda en el primer quinto.** Ahí no cae ni flota nada; si un objeto cruza, que pase rápido.
 7. **Títulos vivos** (`D2Vivo.tsx`). La palabra hace lo que dice, con gestos sobrios: sube, lado, voltea, abre, se teclea, se tacha. Dos tamaños por
    bloque, `*palabra` en blanco y el resto en gris. Sin rebotes ni temblores.
 8. **Dinámico.** Cada frase cambia algo: cae, se separa, se enciende, falla o se arma. La cámara nunca está quieta, pero tampoco marea.
-9. **Siempre queda claro:** consultora de software, basta con decir qué quieres, y hay mantenimiento cada mes. Cierre con una pregunta o
-   invitación corta bajo el logo.
+9. **Siempre queda claro:** consultora de software, basta con decir qué quieres, y hay mantenimiento cada mes. **El cierre es el mismo en todos los comerciales**
+   (`anuncios-cometax` §2): logo y nombre en blanco parejo, poco violeta atrás, con la pregunta o invitación, y todo entra junto.
 10. **No inventar** cifras reales, clientes ni promesas de plazo. Los nombres y montos en pantalla son de ejemplo; dilo al entregar.
 11. **Clip limpio siempre.** El mp4 de la toma va sin texto ni sonido en `cine-public/tresd/`; la tipografía, la voz y el cierre van encima.
 
 ## Ritmo: un corte cada tres segundos o menos
 
-Le gusta el formato, «pero un poco más de dopamina». Cada cambio de título es un corte de encuadre (`Toma3D` ya lo hace con `bn`), y cada 8–10 s entra
-una **toma real de ~1 s** en blanco y negro (`real={({V, p}) => [['firma', entra, sale, segundo]]}`). Que la toma diga lo mismo que la voz, y que no tape
-el dato que se está leyendo.
+Le gusta el formato, «pero un poco más de dopamina». Cada cambio de título es un corte de encuadre (lo hace `Toma3D`; si la pieza trae `bn`, revisa
+que no le esté quitando el color), y cada 8–10 s entra una **toma real de ~1 s**, a color y un poco oscurecida para que mande el título (`real={({V, p}) => [['firma', entra, sale, segundo]]}`). Que la toma diga lo mismo que la
+voz, y que no tape el dato que se está leyendo.
 
 ## Variante: texto con tomas reales
 
@@ -67,8 +70,7 @@ Nunca famosos ni frases atribuidas a nadie. Guion propio, no el de otra marca.
 Regla suya: **objetos, manos y lugares de México o Estados Unidos**; nada de personas de otros países. Si sale alguien, que sea él o su equipo en sus
 propias tomas. No supongas de dónde es una persona por cómo se ve: mejor un objeto.
 
-- **Primero las tomas que ellos grabaron** (manejar, bajarse del coche, azotea, laptop), en blanco y negro y **sin audio**. Las de archivo solo completan.
-- En una escena 3D con violeta usa `<Toma3D bn tinta>`: deja el color de la escena (el tren, el foco) y las tomas reales siguen en blanco y negro.
+- **Primero las tomas que ellos grabaron** (manejar, bajarse del coche, azotea, laptop), **a color** y sin audio; que salgan los dos. Las de archivo solo completan.
 - Al partir la voz, transcribe cada pedazo: una frase corta al final («Con más vagones») se puede pasar a la siguiente y salir tarde.
 - **Coverr** (uso comercial, sin crédito obligatorio): `https://cdn.coverr.co/videos/coverr-<slug>/1080p.mp4`. Tiene Reforma, el Monumento a la Revolución y el Golden Gate.
 - **Mixkit**: solo las que dicen «Stock Video Free License» (muchas son «Restricted»). Bájalas despacio: si responde 429, espera; no lo fuerces.

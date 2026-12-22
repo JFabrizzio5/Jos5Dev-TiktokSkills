@@ -32,7 +32,9 @@ Se registra en `pagina.js` con el mismo id que la voz.
 
 ## Materiales y luz
 
-- `barro(color)` para lo general; esmalte (`MeshPhysicalMaterial`, roughness .24, clearcoat 1) en violeta para lo importante; metal solo en
+- **Color de cada cosa, sobre fondo oscuro.** El color va en el material y en las texturas (`lienzo`), no en un filtro encima. Fondo y niebla azul noche o negro, y luces
+  casi neutras para que no tiñan. En `post`, `sat` cerca de 1.1; quita `sobrio: true`, que hace gris el reflejo del estudio. Ejemplos: `video/tresd/*-color.js`.
+- `barro(color)` para lo general; esmalte (`MeshPhysicalMaterial`, roughness .24, clearcoat 1) en violeta para lo que resuelve CometaX; metal solo en
   detalles. Luz clave ~2.6 cálida, domo ~1.75 frío, ambiente ~.5. Si se lava el violeta, baja la emisión, no subas el brillo.
 - Cámara baja: fondo y niebla del mismo color que el piso iluminado; si no, aparece una franja en el horizonte. La niebla se mide desde la
   cámara: súmale el `dist` extra del telefoto.

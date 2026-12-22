@@ -1,6 +1,6 @@
 ---
 name: anuncios-cometax
-description: Escribe y produce anuncios cortos verticales (30–60 s) de CometaX y @jos5dev con psicología de retención - gancho, historia de un solo hilo, narrador con voz de ElevenLabs, clips reales hablando, escenas planas en 2D, motion graphics y cierre con logo. Úsala SIEMPRE que pida un anuncio, comercial, "Story Prompt", spot, video para vender o para pautar, guiones persuasivos con ganchos alternativos, "otro como el del contrato que vencía hoy", meter voz en off o clips reales a un anuncio, o poner un cartel de la marca en el fondo de una toma, aunque no diga "skill". Para motion graphics solas usa motion-2d; para videos orgánicos hablados a cámara usa guion-y-grabacion y edicion-tiktok.
+description: Escribe y produce anuncios cortos verticales (30–60 s) de CometaX y @jos5dev con psicología de retención - gancho, historia de un solo hilo, narrador con voz de ElevenLabs, clips reales hablando, escenas planas en 2D, motion graphics y cierre con logo. Úsala SIEMPRE que pida un anuncio, comercial, "Story Prompt", spot, video para vender o para pautar, guiones persuasivos con ganchos alternativos, "otro como el del contrato que vencía hoy", o meter voz en off o clips reales a un anuncio, aunque no diga "skill". Para motion graphics solas usa motion-2d; para corregir una toma o poner un anuncio en una pared, arreglar-tomas-video; para videos orgánicos hablados a cámara usa guion-y-grabacion y edicion-tiktok.
 ---
 
 # Anuncios cortos de CometaX y @jos5dev
@@ -15,6 +15,7 @@ más reciente, y después se actualiza esta skill.
 | justificar una técnica o citar un estudio | [references/psicologia.md](references/psicologia.md) |
 | hacer voz, tomas, escenas, armado y render | [references/produccion.md](references/produccion.md) |
 | hacer una motion graphic completa | [references/motion.md](references/motion.md) |
+| hacer un video donde platican los dos | [references/platica.md](references/platica.md) |
 
 ## 1. Antes de escribir
 
@@ -45,10 +46,37 @@ errores profesionales, negocios. El objetivo es autoridad, seguidores, debate y 
 5. **El cierre invita con la misma idea:** «Cuéntanos qué se te está olvidando». No cerrar con «el diagnóstico es gratis» ni
    otra oferta que no nació de la historia: pidió quitarlo.
 6. **Cada anuncio, su propia idea.** Repetir la plantilla con otro producto se rechazó («no innovaste en ningún video»). Se
-   repite la receta, no las tomas, el gancho ni el remate.
+   repite la receta, no la historia, el gancho ni el remate.
 
 **Onomatopeyas con función.** «Shhh», «pum», «uf», «clic», «ring»: una o dos por guion, dichas como parte de la frase, y que hagan
 algo (bajar la voz, marcar el golpe, ser el botón). De adorno, no.
+
+### Look y ritmo que quiere (22-dic-2026)
+
+Probó una versión muy colorida (3D tipo plastilina, letras amarillas) y no le gustó. Probó otra toda en blanco, negro y gris: «se queda sin vida». Lo que quedó:
+
+- **Fondo oscuro y sobrio, objetos con su color.** WhatsApp en su verde, Excel en el suyo con el #REF! en rojo, el mar azul, el foco cálido, el cartón café, las
+  monedas doradas. Las personas, a color. Las letras, blancas. **El violeta es solo para el logo y para lo que resuelve CometaX.**
+- **Primero 2D y luego 3D.** El gancho empieza plano y se levanta a 3D en el primer o segundo segundo (técnica en `motion-2d-3d`).
+- **Los tres ganchos ya están en el cuadro 0:** lo que se dice, lo que se lee completo y algo que ya se está moviendo.
+- **Algo cambia cada 3 a 5 segundos, o menos.**
+- **Salen los dos.** El formato que más le gusta es «La multa»: los dos platicando de verdad, con objetos 3D de lo que van diciendo. En los nuevos aparecen los dos,
+  aunque la voz sea del narrador.
+- **El letrero gigante de la terraza** va en negro y blanco, animado como espectacular de verdad: logo, se invierte, «Software a tu medida», Apps, IA, Sistemas.
+- **Un solo cierre para todos:** la pregunta, logo y nombre en **blanco parejo** (sin degradado gris ni sombra), muy poco violeta atrás, lo que se vende y el sitio.
+  Todo entra junto: si el nombre entra después, se ve gris a medias.
+- **La vara:** «La hoja», «La atención que viene» y «Despegue» son los que más le gustaron a su socio.
+
+Además:
+
+- **Tomas de fondo, gráficos encima:** letras en las zonas oscuras (techo del coche, tapa de la laptop), nunca sobre la cara.
+- **Las tomas de recurso se pueden repetir entre comerciales** (manejando, bajando del carro, en la laptop), siempre que ilustren la frase. Si la animación ya lo
+  explica, se queda la animación. Una toma que solo rellena es reciclar «sin sentido».
+- **Revisa el audio de fondo de la grabación** (teclado, golpes): el aislador de voz lo quita. Y pocos golpecitos agudos en la mezcla: máximo 3 por segundo.
+- **Tomas con IA:** las reglas están en `higgsfield-cometax`. Por ahora Higgsfield es solo para el anuncio de la pared, con tope de 300 créditos y mejor casi nada;
+  todo lo demás va en código.
+- **Filos, marcos que se comen, números de frente, logo o anuncio en una pared:** `arreglar-tomas-video`.
+- **Versiones nuevas, siempre aparte**: nunca se pisa un video anterior ni los de la página de borradores.
 
 ## 3. Lo que ya se rechazó
 
@@ -89,13 +117,13 @@ ahí corregir no cuesta. Si pidió hacerlo ya, hazlo y acompáñalo con el guion
 
 - **Tomas reales** con color de cine y cámara apenas lenta, alternadas con escenas planas.
 - **Aparatos e interfaces reales, no dibujados.** Foto real con tu sistema real en la pantalla (ver `motion.md`, familia A).
-- **Escenas 2D:** fondo negro (o muy claro), letra blanca, una sola cosa moviéndose, sincronizada con la palabra. Prefirió esto a lo 3D.
-- **Cierre 2D:** frase grande, logo plano en blanco, línea gris con lo que se vende y el sitio. Quieto y centrado.
+- **Escenas animadas:** fondo oscuro, letra blanca, una sola cosa moviéndose, sincronizada con la palabra. Empiezan planas y ganan volumen; el objeto lleva su color.
+- **Cierre:** el único de §2, quieto y centrado.
 - **Movimiento:** las palabras entran de borrosas a nítidas con un leve ascenso, sin rebotes; siempre hay un empuje lento de cámara, menos en
   el cierre; la dirección no se invierte de golpe; una forma se transforma en la siguiente en vez de un fundido.
 - **Violeta con medida:** es el acento, no el color de todo.
-- **Marca en el fondo:** una pared o pantalla que estorba se puede cambiar por un cartel de CometaX si pasa *detrás* de columnas, hojas y
-  personas, sigue la cámara y hereda la luz. Técnica en `produccion.md`.
+- **Marca en el fondo:** una pared o pantalla que estorba se puede cambiar por un anuncio de CometaX si pasa *detrás* de columnas, hojas y
+  personas (`arreglar-tomas-video`).
 - La cabeza completa en cuadro. Los retoques no le cambian la cara ni el cuerpo.
 
 ## 7. Honestidad
@@ -110,8 +138,8 @@ ahí corregir no cuesta. Si pidió hacerlo ya, hazlo y acompáñalo con el guion
   y se le avisa. En ElevenLabs lo generado con el plan gratis no se vuelve comercial al pagar después: hay que generarlo otra vez.
 - Clonar su voz, generar su cara con IA o usar marcas ajenas: solo con su permiso.
 
-**Tomas con IA (Higgsfield):** antes de generar, cotiza **por video** (créditos y pesos, con ~30 % de margen por repeticiones) y espera su sí. Di
-también dónde no conviene: la IA no escribe bien interfaces ni textos; eso se hace en código.
+**Tomas con IA:** referencia y costo antes de generar, y su sí (`higgsfield-cometax`). Di también dónde no conviene: la IA no escribe bien interfaces ni textos;
+eso se hace en código.
 
 ## 8. Revisión final
 

@@ -31,8 +31,8 @@ herramientas/terminar3d.sh <id> <nombre-archivo>                 # monta, transc
 ## Entrega
 
 Copia en `anuncios/vista/cometax-<nombre>.mp4`, página de borradores (`subir-borradores.sh`), respaldo en el VPS y **un mensaje por cada
-video terminado**, con el archivo. Di qué no se ha visto en movimiento ni escuchado. Para Higgsfield: clip limpio, primer y último cuadro y una
-línea de qué pasa. No generes ahí sin que lo pida, y cotiza antes.
+video terminado**, con el archivo. Di qué no se ha visto en movimiento ni escuchado. No hace falta pasarlo por
+Higgsfield: la versión final sale de aquí. Si él lo pide, lleva clip limpio, primer y último cuadro y una línea de qué pasa (`higgsfield-cometax`).
 
 ## Voz: nunca separar dentro de una palabra
 
