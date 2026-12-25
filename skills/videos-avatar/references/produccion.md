@@ -68,6 +68,8 @@ node herramientas/cuadros.mjs <id> cuadros 12.4,31  # momentos sueltos
 herramientas/render.sh <id>
 ```
 
+Revisa **también 0.75 s después de que empieza cada escena**: el cuadro final siempre se ve lleno y esconde los arranques vacíos. El primer objeto entra con el primer renglón.
+
 Junta los cuadros en hojas (`ffmpeg -vf tile=7x3`) y busca: texto encimado con el subtítulo, objetos que nunca alcanzan a entrar, escenas vacías, letras cortadas en la orilla, documentos
 ilegibles y datos que él no dijo. Después del render comprueba duración, volumen y que el subtítulo coincida con la transcripción del audio final.
 
