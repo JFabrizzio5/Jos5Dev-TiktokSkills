@@ -1,0 +1,14 @@
+{
+ "nombre": "Ejemplo: el pizarrón",
+ "hueco": 0.28,
+ "cierre": 4.2,
+ "frases": [
+  ["Tu página está lenta|y no es el servidor.", "serio", "lenta"],
+  ["Le preguntas lo mismo|a la base de datos|todo el día.", "senala", "lo mismo"],
+  ["Por eso existe Redis.|Es un pizarrón:|lo que más te piden|queda a la vista.", "senala", "Redis"],
+  ["¿Cómo lo revisas?|Cambia un precio,|y fíjate si el pizarrón|también cambia.", "serio", "Cambia un precio"],
+  ["Recuerda seguirme,|y dime qué te explico|a fondo.", "senala", "seguirme"]
+ ],
+ "pitidos": [],
+ "sonidos": [["mal", 0, 0, 0.3], ["pop", 1, 0], ["pop", 1, 1], ["bien", 2, 1], ["sello", 3, 0], ["toque", 3, 1], ["bien", 3, 3], ["toque", 4, 1]]
+}

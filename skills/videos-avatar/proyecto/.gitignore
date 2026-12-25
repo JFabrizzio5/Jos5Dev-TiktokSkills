@@ -1,0 +1,7 @@
+node_modules/
+salida/
+voz/*
+!voz/.gitkeep
+src/ejemplo.json
+__pycache__/
+.venv/
