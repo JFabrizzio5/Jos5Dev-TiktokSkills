@@ -56,6 +56,8 @@ Las dos reglas se cumplen juntas: ritmo alto **y** ninguna frase rota.
 - **Pausas apretadas:** `apretar-pausas.py --min 0.28 --deja 0.12` quita los silencios reales entre frases.
 - **Un cambio de toma solo cae al terminar una frase** (`tomas-en-frase.py`), **nunca a media frase**. Lo mismo vale para las tomas hechas con IA.
 
+- **Poda antes de editar** (22-dic): la frase que sigue al gancho tiene que cumplirlo, y cada idea se dice una sola vez. Tabla con lo que pasó segundo a segundo en `guion-y-grabacion`.
+
 **Lo que no:**
 
 - **No cortes contexto.** Si al quitar un tramo la frase o la historia deja de tener sentido, se queda, aunque el video salga más largo. A s6 se le quitaron 43 s a media frase y su reacción fue «muy cortado y muy mal editado».
@@ -73,9 +75,25 @@ Las dos reglas se cumplen juntas: ritmo alto **y** ninguna frase rota.
   - La pantalla dividida (`circulo: "mitad"`) va **antes que el círculo**. El círculo, solo en la tarjeta más larga.
 - **La cabeza nunca cortada.** Antes de renderizar cualquier cosa que mueva o recorte su toma (mitad, círculo, recuadro), saca un *still* de prueba con el paquete: la cabeza completa entre el corte (960) y ~1580.
 - **Cuida cómo se ve.** Encuadre con la cara en un tercio y zoom de 1.4 a 1.65. Más zoom se ve de baja resolución. Donde mejor se ve: camisa roja abierta sobre algo oscuro.
-- **No le cambies el fondo** si no lo pide (`ajustes-neutro.json` o el look `natural`). El look `pro` le ponía la piel naranja.
+- **No le cambies el fondo** si no lo pide (`ajustes-neutro.json` o el look `natural`). **Desenfocarlo también es cambiarlo** (22-dic, lo paró). El look `pro` le ponía la piel naranja.
+
+**Fórmula vigente (sus conceptos del 21-dic; pidió llevarla a lo que faltaba por subir y a los comerciales):**
+
+- **Si explica un concepto a cámara, manda `explicativos-a-camara` (26-dic):** ahí sí pidió cambiar el fondo, música, acento lila y objetos que pasan enfrente de su cara en el gancho.
+- Los tres ganchos desde el cuadro 0: su frase, un objeto 3D que la actúa y letras arriba (blanco chico, amarillo grande).
+- **Alterna:** él a pantalla completa cuando opina; pantalla partida cuando explica, con una escena 3D arriba que hace literalmente lo que dice.
+- Subtítulo de 2 a 5 palabras con la palabra actual en amarillo; título amarillo solo con palabras suyas.
+- Casi sin pausas (nada de más de 0.2 s) y un swoosh corto por transición, sin música.
+- Cierra sobre su cara con la pregunta y un globo de comentario; en comerciales, pregunta + logo plano + sitio.
+- Motor y pasos: `video/src/formula` y README, «Fórmula de los conceptos del 21-dic».
+- **Nada encima de su cara, tampoco en el gancho:** los objetos van de la barba para abajo o a los lados. El globo de comentario, al hombro; nunca sobre el pelo.
+- **En comerciales, «un sistema» es una pantalla con lista y palomitas,** no una torre de servidor: un dueño no la reconoce. Tampoco cajas de envío para decir «proyecto» o «paquete».
+- **Emblemas y personajes ajenos, no:** cruz roja sobre blanco (está protegida por ley), estrella con ojos (parece la de Mario). El malo va en rojo, no como la única figura oscura.
+- **Revisor aparte antes de renderizar:** el 22-dic encontró la cabeza cortada en 9 paneles que en miniatura parecían bien.
 
 **Pantallas y efectos:**
+
+- **Logos reales siempre que nombre una tecnología o marca**, sueltos en 3D: ni personajes que los imiten (rechazó el pingüino de plastilina) ni tarjeta blanca detrás.
 
 - **Transiciones con su giro real del celular** hacia la pantalla. No las cambies por un zoom digital: el movimiento real es lo que da el «te enseño mi pantalla». Regresa a su cara con el giro de vuelta.
 - **Si habla de una web y no hay gráfico, muestra la web exacta,** completa y con scroll, como en PC. No una foto fija con zoom ni una laptop flotando.

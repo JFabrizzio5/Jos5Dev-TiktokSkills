@@ -46,6 +46,31 @@ Devuelve **solo los valores**: si el resultado trae la URL, la herramienta lo bl
 - Search Insights (tiktok.com/csi) da las búsquedas en alza; «búsquedas de seguidores» pide 1,000+ seguidores.
 - Del de marzo, solo el 1 % llegó por búsqueda (93.5 % «Para ti»): no digas que «llegó por búsqueda».
 
+### Curva segundo a segundo (TikTok)
+
+En la misma llamada, `insigh_type: 'video_retention_rate_realtime'` devuelve `value.list` con `{timestamp (ms), value (0–1)}`: qué parte del público sigue
+en cada segundo. Los ID salen de `POST /tiktok/creator/manage/item_list/v1/?aid=1988`. **Pon el guion con sus segundos junto a la curva**: ahí se ve qué
+frase la tira. Compara contra otros videos suyos en el segundo 5, 10 y 20, no contra el 100 %.
+
+Referencia (22-dic-2026), porcentaje que seguía viendo:
+
+| Video | 1 s | 5 s | 10 s | 20 s | 40 s |
+|---|---|---|---|---|---|
+| Juniors (48 s) | 73 | 32 | 22 | 14 | 7 |
+| Rust (60 s) | 61 | 30 | 17 | 9 | 4 |
+| Negocio (90 s) | 65 | 24 | 8 | 5 | 3 |
+| Secuestro (45 s, con promoción) | 68 | 22 | 11 | 5 | 1 |
+| Estudiante (99 s) | 58 | 15 | 8 | 5 | 2 |
+
+### Instagram
+
+`instagram.com/insights/media/<id>/` (con la sesión de jos5dev) da vistas, seguidores contra no seguidores, me gusta, guardados, compartidos, visitas al perfil y
+seguidores ganados. El `<id>` es el código del enlace leído en base 64 (alfabeto `A–Z a–z 0–9 - _`). **La web no enseña la retención**: solo sale en la app del
+iPhone, así que se le pide una captura. Los que llevaron anuncio dicen «Todo · Anuncio»: no se comparan con los orgánicos.
+
+Compara por cada mil vistas: guardados (¿sirve?), compartidos (¿llega a gente nueva?) y seguidores (¿convence?). Muchos me gusta con cero visitas al perfil
+quiere decir que gustó el chiste, no la cuenta.
+
 ## Qué decidir con los números
 
 - **Promocionar:** solo si en sus primeras **3 h orgánicas** pasa de ~430 vistas y ~10 s de promedio. Segmentado a su

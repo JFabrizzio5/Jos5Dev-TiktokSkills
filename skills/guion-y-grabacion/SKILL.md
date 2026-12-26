@@ -48,6 +48,31 @@ Prueba del guion: si alguien solo leyera los titulares o las frases fuertes, ¿e
 - **Riesgo de derechos:** videos de otras personas o marcas ajenas a pantalla completa.
 - Opiniones debatibles («el mejor lenguaje es…»): que suenen a su opinión, no a dato.
 
+### Dónde se desinfla un guion (medido, 22-dic-2026)
+
+El reel de Rust fue su mejor alcance orgánico en Instagram (1,417 vistas en 8 h, 96 % de gente que no lo sigue) y aun así dejó
+**0 visitas al perfil y 0 seguidores**. El mismo video en TikTok (169 vistas, muestra chica) dice en qué renglón se fue la gente:
+
+| Segundos | Qué estaba diciendo | Quedaban |
+|---|---|---|
+| 0–5 | El gancho: «tu abuelita ya lo está usando» | 100 → 30 % (de lo mejor que ha tenido) |
+| 5–13 | Se va a una noticia que nadie pidió y se corrige solo («bueno, sacaron…») | 30 → 13 % |
+| 13–24 | La escena: 7 de la mañana, la abuelita buscando su Piolín | 13 → 7 % |
+| 24–36 | La respuesta: por qué vale la pena | 7 → 6 % (casi nadie se va) |
+| 36–46 | Repite la misma explicación con otras palabras | 6 → 2 % |
+| 46–60 | Repite el gancho | 2 → 1 % |
+
+Reglas que salen de ahí:
+
+1. **La frase que sigue al gancho tiene que cumplirlo.** Prueba: si la borras y la historia sigue, bórrala. Las noticias y el contexto van después de la escena.
+2. **Cada idea se dice una vez.** Donde se repite, se van.
+3. **La respuesta llega antes de la mitad.** Si el gancho pregunta «¿cómo lo hace?», no la guardes para el segundo 76.
+4. **Una escena concreta retiene más que una explicación** (hora, persona, qué estaba haciendo).
+5. **Que alguien se lo quiera mandar a otra persona.** Para llegar a gente nueva, lo que más pesa en Instagram son los envíos. Mete una frase «mándaselo a…».
+6. **Dale un motivo para seguirte** antes de que acabe: qué más va a encontrar en la cuenta. «Sígueme» solo no alcanzó.
+7. **35 a 50 segundos.** Fuera los arranques de relleno: «antes de responderme», «me quiero parar un poco aquí», «les dejo un poquito de dos preguntas».
+8. Si te trabas o te corriges, **esa frase se vuelve a grabar**; no se arregla en edición.
+
 ## 4. Cómo grabar
 
 **Ropa y encuadre:**

@@ -1,12 +1,28 @@
 """Maqueta isométrica animada: entran pedidos, un servidor se cae y la cola le pasa su trabajo a otro. La entiende quien no programa.
 
-Uso: sistema.py salida.svg [--acento "#8b5cf6"]
+Uso: sistema.py salida.svg [--acento "#8b5cf6"] [--idioma en]
 """
 import sys
 from svgkit import ancho, bloque, fuente, guardar, poligono, proyeccion, texto
 
 ACENTO = sys.argv[sys.argv.index('--acento') + 1] if '--acento' in sys.argv else '#8b5cf6'
 W, H, T, U = 1600, 900, 12, 84
+EN = {'Cliente': 'Client', 'hace su pedido': 'places an order', 'lo recibe': 'receives it', 'Cola': 'Queue', 'lo forma': 'lines it up', 'Servidor': 'Server', 'lo procesa': 'processes it',
+      'se cayó': 'went down', 'Datos': 'Data', 'lo guarda': 'stores it', 'Entran pedidos.': 'Orders come in.', 'Cada parte hace una sola cosa.': 'Each part does one thing.',
+      'Un servidor se cae': 'A server goes down', 'a media tarea.': 'halfway through.', 'La cola nota que no contestó': 'The queue gets no answer', 'y le pasa el pedido a otro.': 'and hands it to another.',
+      'Vuelve a levantarse.': 'It comes back up.', 'El cliente no se enteró.': 'The client never noticed.', 'pedidos': 'orders', 'perdidos': 'lost',
+      'Así se ve un sistema que aguanta fallas': 'What a system that survives failure looks like'} if 'en' in sys.argv[2:] else {}
+
+
+def tr(t):
+    """Traduce una frase completa, o su primera palabra si termina en número («Servidor 2»)."""
+    a, _, b = t.rpartition(' ')
+    return EN.get(t) or (f'{EN[a]} {b}' if a in EN and b.isdigit() else t)
+
+
+_texto, _ancho = texto, ancho
+texto = lambda t, *a, **k: _texto(tr(t), *a, **k)
+ancho = lambda t, *a: _ancho(tr(t), *a)
 AV = '/System/Library/Fonts/Avenir Next.ttc'
 B, M = fuente(AV, 'Avenir Next Bold'), fuente(AV, 'Avenir Next Medium')
 iso = proyeccion(235, 285, U)
