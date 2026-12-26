@@ -34,7 +34,22 @@ Una linterna o un filtro sobre la cara se queda corto: tiene que *pasar algo*. N
 - Fondos fotográficos sin gente ni texto, centro despejado, con desenfoque de lente y un acercamiento lento (1 % por segundo).
 - Tiñe a la persona con la luz del lugar (cálida en la taquería, azul en los servidores) y déjale una sombra suave detrás.
 - Los objetos de enfrente no tapan subtítulos ni cara, salvo en el gancho.
-- Música propia o con licencia, unos 18 dB debajo de la voz.
+- Lo que sale mal o **no** conviene va en gris; vuelve el color con la solución.
+
+### Tensión: sonido, un solo gráfico y silencio
+
+1. **Tono que sube** en la frase que prepara el remate. Nada de música alegre y pareja de principio a fin: no avisa que viene algo.
+2. **Silencio total en el remate.** La música se corta 0.1 s antes de la frase clave («…y te quedas *callado*», «esto *no lo necesites*») y el golpe cae al terminarla o en la palabra. Así su voz se siente más fuerte sin subirla.
+3. **Un gráfico a la vez** para dirigir la mirada: palabra grande en lugar del subtítulo, objeto resaltado o flecha. Nunca los tres juntos.
+
+De 3 a 5 remates en 40 s; si todo es remate, nada lo es. La música se compone con `scripts/musica-tension.py`: es original, sin muestras de nadie, y sigue sus palabras.
+Voz a −12 LUFS en total y unos 17 dB arriba de la música, con presencia en 3 kHz.
+
+### Que la animación no se vea pobre sin tardar más
+
+- Detrás del panel 3D, la foto desenfocada del lugar, no un degradado liso.
+- Detalles que dicen dónde estás: toldo, trompo, vapor, foquitos y cables con luz que corre.
+- Una escena a pantalla completa en el momento más dramático. También sirve para tapar un instante donde el recorte falla.
 
 ## 4. Grabar
 
