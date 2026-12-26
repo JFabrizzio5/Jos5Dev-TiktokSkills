@@ -19,7 +19,7 @@ def pinta(j, x, masc):
     f = np.frombuffer(x, 'u1').reshape(H, W, 4)[..., :3].astype(np.float32) * np.array(o.get('tinte', [1, 1, 1]), np.float32); m = np.maximum(np.clip((cv2.GaussianBlur(masc.astype(np.float32) / 255, (0, 0), 2.6) - .2) / .66, 0, 1), MIC)
     ch = cv2.resize(m, (W // 4, H // 4), interpolation=cv2.INTER_AREA); som = cv2.resize(cv2.GaussianBlur(ch, (0, 0), 16), (W, H)); G = G * (1 - .34 * np.roll(som, 26, axis=0)[..., None]); m = m[..., None]; return np.clip(f * m + G * (1 - m), 0, 255).astype('u1').tobytes()
 dec = subprocess.Popen(['ffmpeg', '-nostdin', '-v', 'error', '-i', ent, '-pix_fmt', 'bgra', '-f', 'rawvideo', '-'], stdout=subprocess.PIPE); vis = subprocess.Popen([str(AQ / 'mascara-persona'), str(W), str(H)], stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
-enc = subprocess.Popen(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-i', ent, '-map', '0:v', '-map', '1:a?', '-c:a', 'copy', '-c:v', 'libx264', '-crf', '17', '-preset', 'fast', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', sal], stdin=subprocess.PIPE)
+enc = subprocess.Popen(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-i', ent, '-map', '0:v', '-map', '1:a?', '-c:a', 'copy', '-c:v', 'libx264', '-crf', '13', '-preset', 'fast', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', sal], stdin=subprocess.PIPE)
 C, j, fin = [], 0, False                       # C: [cuadro, imagen, máscara]; se pinta el que ya tiene dos adelante
 while True:
     while not fin and (not C or C[-1][0] < j + 2):

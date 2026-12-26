@@ -57,6 +57,14 @@ Una linterna o un filtro sobre la cara se queda corto: tiene que *pasar algo*. N
 - No rellenes huecos de forma automática: entre la mano y la cara se asoma el cuarto real.
 - Voltea la imagen si el celular grabó en espejo (lee cualquier letrero).
 
+### Que no pierda calidad
+
+- Lee siempre **el original del celular**, no una copia recortada: cada compresión de más borra poros y cabello.
+- Intermedios a 60–70 Mbps y final a 45 Mbps, 1080×1920 a 60 cuadros, cuadros en JPEG 100 al renderizar.
+- Encuadre base al 100 %. En 1080p, todo acercamiento inventa pixeles: 4 % por corte y los golpes fuertes, breves.
+- La vista previa también en 1080p a 60 cuadros (HEVC, etiqueta `hvc1`). Con una copia de 720p a 30, él juzga la copia.
+- Compara la misma cara, mismo instante, contra el original antes de mandar.
+
 ## 6. Revisar antes de mandar
 
 - Transcribe el video final y compáralo con los letreros. Si falta la **primera palabra de una frase**, oye ese pedazo: casi siempre es un corte mal puesto.
