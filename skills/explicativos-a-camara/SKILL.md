@@ -25,7 +25,22 @@ La vara es «Kubernetes y la taquería»: caen contenedores enfrente de él y le
 | Dicho | La frase de la preocupación |
 
 El remate del gancho cae **en la palabra clave**: revienta todo, la cámara se le avienta a la cara (24 % en 0.12 s) y al abrirse **ya cambió el lugar**.
-Una linterna o un filtro sobre la cara se queda corto: tiene que *pasar algo*. No repitas el mismo truco en dos videos seguidos.
+Un filtro sobre la cara se queda corto: tiene que *pasar algo*. **Un truco distinto en cada video**; el montón que lo tapa se usa una vez, no en todos.
+
+| Truco | Cuándo |
+|---|---|
+| Dentro de un celular con avisos; sale por la pantalla | algo que llegó y nadie vio |
+| Una luz lo busca en lo oscuro | buscar, encontrar, estar perdido |
+| La pantalla se estrella a cada golpe y se rompe | «en mi máquina sí funciona» |
+| Se clona: 1, 4, 9, 16 | hacer lo mismo una y otra vez |
+| Se parte en pedazos que flotan | dividir, separar |
+| El video se congela con su ruedita (la voz sigue) | algo que parece trabado |
+| Túnel de monedas alrededor de su cara | dinero que se va |
+| Tarjetas que giran alrededor | listas de tres |
+| Cae una lápida y tiembla todo | «está muerto» |
+| Curitas, chispazo y apagón | parches |
+| Celdas de Excel que se vuelven dinero | trabajo aburrido que paga |
+| Él contra él, partido por un rayo | esto o esto |
 
 ## 3. Ritmo y fondos
 
