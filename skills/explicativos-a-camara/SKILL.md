@@ -42,14 +42,20 @@ Una linterna o un filtro sobre la cara se queda corto: tiene que *pasar algo*. N
 2. **Silencio total en el remate.** La música se corta 0.1 s antes de la frase clave («…y te quedas *callado*», «esto *no lo necesites*») y el golpe cae al terminarla o en la palabra. Así su voz se siente más fuerte sin subirla.
 3. **Un gráfico a la vez** para dirigir la mirada: palabra grande en lugar del subtítulo, objeto resaltado o flecha. Nunca los tres juntos.
 
-De 3 a 5 remates en 40 s; si todo es remate, nada lo es. La música se compone con `scripts/musica-tension.py`: es original, sin muestras de nadie, y sigue sus palabras.
-Voz a −12 LUFS en total y unos 17 dB arriba de la música, con presencia en 3 kHz.
+De 3 a 5 remates en 40 s; si todo es remate, nada lo es. La música se compone con `scripts/musica-tension.py`: es original, sigue sus palabras y la tocan cuerdas y contrabajo reales de GarageBand (macOS). Solo con sintetizador le pareció tediosa.
+Voz a −12 LUFS en total y unos 13 dB arriba de la música (a 17 la música se perdía), con presencia en 3 kHz.
 
 ### Que la animación no se vea pobre sin tardar más
 
 - Detrás del panel 3D, la foto desenfocada del lugar, no un degradado liso.
 - Detalles que dicen dónde estás: toldo, trompo, vapor, foquitos y cables con luz que corre.
 - Una escena a pantalla completa en el momento más dramático. También sirve para tapar un instante donde el recorte falla.
+
+### El cierre
+
+- Su tarjeta de perfil abajo de la cara, sin cortar a negro: foto, @usuario y botón. Un dedo le da clic y «Seguir» cambia a «Siguiendo». Un botón 3D suelto no le gustó.
+- Mientras tanto brincan palabras o cosas de lo que está diciendo, alrededor de la cabeza.
+- Si el cierre pide otra cosa (guardar, mandar, comentar), la tarjeta cambia de botón: una sola acción.
 
 ## 4. Grabar
 
