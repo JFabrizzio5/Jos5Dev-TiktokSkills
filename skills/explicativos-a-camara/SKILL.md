@@ -90,6 +90,8 @@ Voz a −12 LUFS en total y unos 13 dB arriba de la música (a 17 la música se 
 - **Mediana de cinco cuadros** de la máscara (dos antes, dos después): borra lo que aparece en uno solo.
 - Orilla difuminada, 2 a 3 px.
 - El micrófono no se mueve: dale una **máscara fija**, porque el recorte lo quita y lo pone.
+- Si la mano llega a la orilla, el recorte se jala una franja de pared o cortina: revisa los bordes y quita lo claro, sin color, alto y pegado al borde.
+- Un recorte a la vez. Vigila memoria y disco: tres procesos con videos largos ya llenaron una Mac de 16 GB.
 - No rellenes huecos de forma automática: entre la mano y la cara se asoma el cuarto real.
 - Voltea la imagen si el celular grabó en espejo (lee cualquier letrero).
 

@@ -7,10 +7,12 @@ let W = Int(CommandLine.arguments[1])!, H = Int(CommandLine.arguments[2])!, n = 
 let ent = FileHandle.standardInput, sal = FileHandle.standardOutput, ctx = CIContext(options: [.workingColorSpace: NSNull(), .outputColorSpace: NSNull()])
 let r = VNGeneratePersonSegmentationRequest(); r.qualityLevel = .accurate; r.outputPixelFormat = kCVPixelFormatType_OneComponent8
 let sec = VNSequenceRequestHandler(); var i = 0; let t0 = Date()
-func lee() -> Data? { var d = Data(); while d.count < n { let x = ent.readData(ofLength: n - d.count); if x.isEmpty { return nil }; d.append(x) }; return d }
-while let d = lee() { try autoreleasepool {
+// un solo búfer que se reusa: con readData cada cuadro (8 MB) se quedaba en memoria hasta el final y llenó el disco de intercambio (26-dic)
+let buf = UnsafeMutableRawPointer.allocate(byteCount: n, alignment: 64)
+func lee() -> Bool { var k = 0; while k < n { let x = read(0, buf + k, n - k); if x <= 0 { return false }; k += x }; return true }
+while lee() { try autoreleasepool {
   var b: CVPixelBuffer?; CVPixelBufferCreate(nil, W, H, kCVPixelFormatType_32BGRA, [kCVPixelBufferIOSurfacePropertiesKey: [:]] as CFDictionary, &b)
-  CVPixelBufferLockBaseAddress(b!, []); let q = CVPixelBufferGetBaseAddress(b!)!, s = CVPixelBufferGetBytesPerRow(b!); d.withUnsafeBytes { p in for y in 0..<H { memcpy(q + y * s, p.baseAddress! + y * W * 4, W * 4) } }; CVPixelBufferUnlockBaseAddress(b!, [])
+  CVPixelBufferLockBaseAddress(b!, []); let q = CVPixelBufferGetBaseAddress(b!)!, s = CVPixelBufferGetBytesPerRow(b!); for y in 0..<H { memcpy(q + y * s, buf + y * W * 4, W * 4) }; CVPixelBufferUnlockBaseAddress(b!, [])
   try sec.perform([r], on: b!); let m0 = CIImage(cvPixelBuffer: r.results!.first!.pixelBuffer)
   let m = m0.samplingLinear().transformed(by: CGAffineTransform(scaleX: CGFloat(W) / m0.extent.width, y: CGFloat(H) / m0.extent.height)); var o = Data(count: W * H)
   o.withUnsafeMutableBytes { ctx.render(m, toBitmap: $0.baseAddress!, rowBytes: W, bounds: CGRect(x: 0, y: 0, width: W, height: H), format: .L8, colorSpace: nil) }
