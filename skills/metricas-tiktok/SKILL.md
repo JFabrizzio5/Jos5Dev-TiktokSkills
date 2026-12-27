@@ -82,6 +82,20 @@ quiere decir que gustó el chiste, no la cuenta.
 - **Ranking de lo grabado:** lee el texto completo de cada pieza, no solo el arranque, y califícalo con el filtro de 4
   preguntas de `edicion-tiktok`. Sé crítico: el 11-nov ninguno de 94 pasó de 7/10.
 
+## Aprender con cada post
+
+El análisis hecho después siempre encuentra una explicación. Para aprender de verdad, la apuesta se escribe **antes** de publicar.
+
+1. **Antes de escoger o editar:** lee las tesis vigentes (`plan-local/TESIS.md`). Cada una trae evidencia, evidencia en contra y «se cae si».
+2. **Antes de publicar:** guarda en `plan-local/predicciones.json` la apuesta con rangos (vistas, retención a 5 s, guardados por mil), qué tesis prueba y qué la tumba.
+   Después de publicar no se edita.
+3. **A las 24 h y a las 72 h:** llena resultado, veredicto y aprendizaje. Compara a la misma edad y sin mezclar pagado.
+4. **Corrige la tesis:** sube, baja o se tumba. Estados: en prueba (1–2 posts), probable, firme (3 o más y ninguno en contra), caída.
+5. **Di qué cambia en el siguiente video.** Si no cambia nada, no se aprendió.
+
+Cambia una sola cosa grande por video: si cambian tema, formato y hora a la vez, no se sabe cuál fue. Si una apuesta falla y no se sabe por qué, se anota
+como duda y se prueba; no se inventa la razón.
+
 ## Reporte
 
 Tabla por pieza: fecha, vistas (orgánicas estimadas vs. pagadas), promedio, % completo, seguidores, comentarios y guardados.
